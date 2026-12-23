@@ -1,8 +1,23 @@
 # DO181E-RGS-2000NG 输入映射表
 
+## 项目约定值
+
+| 参数 | 约定值 | 适用范围 |
+|---|---|---|
+| Transponder Address (hex) | 666666 | 各测试模式下适用的同名字段 |
+| Power (dBm) | -21 | 单询问模式、连续波模式下的同名字段 |
+| Power Level (dBm) | -21 | 双询问模式、询问表模式、块传输模式下的同名字段 |
+| PRF (Hz) | 45 | 各测试模式下适用的同名字段 |
+
+- 对于适用参数，若 MOPS 无相关要求（含公共测试条件及引用条款），则填写项目约定值，映射规则栏不重复定义。
+
 ## 映射规则约定
 
 - 每个测试项按 `父节公共参数 → 同级引用参数 → 本项增量参数` 三级追溯，仅继承具有明确适用或引用关系的参数。
+- 留空 = 无需额外映射规则；`-` = 明确排除配置。
+
+### 历史兼容约定（仅适用于 2.6.x.x.x、2.7.x.x.x）
+
 - 按“适用”条件判定是否启用对应模式，不适用则整节删除。
 - `直接抄写` = MOPS 显式给出；`推理生成` = MOPS 线索推导；`-` = MOPS 没有涉及或采用 RGS 默认值无需配置。
 
@@ -115,7 +130,7 @@
 
 | Cable Loss (dB) | Cable Loss Bottom (dB) | Suppression Out | Suppression (%) | Interference Pulse | Scope Trigger | Interr Trigger Offset (µs) |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| - | - | - | - | - | - | - |
 
 ##### 1.1.3 干扰脉冲
 
@@ -235,7 +250,7 @@
 
 | Cable Loss (dB) | Cable Loss Bottom (dB) | Suppression Out | Suppression (%) | Interference Pulse | Scope Trigger | Interr Trigger Offset (µs) |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| - | - | - | - | - | - | - |
 
 ##### 1.2.3 干扰脉冲
 
@@ -332,7 +347,7 @@
 
 | Cable Loss (dB) | Cable Loss Bottom (dB) | Suppression Out | Suppression (%) | Interference Pulse | Burst | Scope Trigger | Interr Trigger Offset (µs) |
 |---|---|---|---|---|---|---|---|
-| | | | | | | | |
+| - | - | - | - | - | - | - | - |
 
 ##### 1.3.3 干扰脉冲
 
@@ -423,7 +438,7 @@
 
 | Cable Loss (dB) | Cable Loss Bottom (dB) | Interference Pulse | Scope Trigger | Interr Trigger Offset (µs) |
 |---|---|---|---|---|
-| | | | | |
+| - | - | - | - | - |
 
 ##### 1.4.3 干扰脉冲
 
@@ -534,7 +549,7 @@
 
 | Cable Loss (dB) | Cable Loss Bottom (dB) | Suppression Out | Suppression (%) | Scope Trigger | Interr Trigger Offset (µs) |
 |---|---|---|---|---|---|
-| | | | | | |
+| - | - | - | - | - | - |
 
 ### Step 2
 
