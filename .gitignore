@@ -1,0 +1,12 @@
+# 白名单机制：默认忽略全部内容
+/*
+
+# 仓库配置文件
+!/.gitignore
+!/README.md
+
+# 仅跟踪以下工程文件
+!/DO181E_RGS-2000NG_功能映射表.md
+!/DO181E_RGS-2000NG_输入映射表.md
+!/DO181E_RGS-2000NG_输出映射表.md
+!/RGS2000NG_Transponder测试输入模板.md
