@@ -1,223 +1,1274 @@
 # DO181E-RGS-2000NG 输出映射表
 
-## 映射规则约定
+记录参数列的 `-` 表示无需记录。`RGS 无对应项` 后的括号标明取值仪器。
 
----
-
-| 测试项编号 | 记录参数类型 | 记录参数名称 | RGS-2000NG 对应项 |
+| 测试项编号 | 测试分项 | 记录参数 | RGS-2000NG 对应项 |
 |---|---|---|---|
-| 2.4.2.1 | 射频信号 | 射频输入电平、MTL、触发信号 | 射频输入电平 → `Power`（询问表为 `Power Level`）；MTL → `Power`（按对应类型的 `% Reply (ATCRBS)` 或 `% Reply (Mode S)` 确定）；触发信号 → `Power` |
-| 2.4.2.1 | 性能数据 | 应答比、ATCRBS 应答 | 应答比 → 按预期应答类型取 `% Reply (ATCRBS)` 或 `% Reply (Mode S)`；ATCRBS 应答 → `% Reply (ATCRBS)`（Step 9 杂散应答） |
-| 2.4.2.2.1 | 射频信号 | 频率偏移 | 频率偏移 → 波形区 `Error` |
-| 2.4.2.2.2 | 射频信号 | 功率输出、RF 峰值输出功率 | 功率输出 → 波形区 `Pulse Power`；RF 峰值输出功率 → 波形区 `Pulse Power` |
-| 2.4.2.2.3 |  |  |  |
-| 2.4.2.2.4 | 性能数据 | Mode S 应答 | Mode S 应答 → `Receiver Log` 中的 UUT `Mode S Reply` |
-| 2.4.2.2.5 | 性能数据 | 应答率限制 | 应答率限制 → `Receiver Log` 中 `ATCRBS Reply` 的 1 s 窗口最高计数 |
-| 2.4.2.3.1 | 计时数据 | 脉冲间隔、应答脉冲持续时间、应答脉冲上升时间、脉冲下降时间、SPI 脉冲持续时间 | 脉冲间隔 → 波形区两个 `Pulse Position` 读数之差；应答脉冲持续时间 → 波形区 `Pulse Width`；应答脉冲上升时间 → 波形区 `Rise time`；脉冲下降时间 → 波形区 `Fall Time`；SPI 脉冲持续时间 → `SPI ATCRBS Reply` 的波形区 `Pulse Width` |
-| 2.4.2.3.1 | 射频信号 | SPI 脉冲 | SPI 脉冲 → `SPI ATCRBS Reply`，读取波形区 `Pulse Position`（相对 F2）。 |
-| 2.4.2.3.2 | 计时数据 | 时间延迟、抖动 | 时间延迟 → `Reply Delay`；抖动 → `Reply Jitter` |
-| 2.4.2.3.3 | 计时数据 | 前导脉冲、应答脉冲宽度、应答数据脉冲组、脉冲上升时间、脉冲下降时间 | 前导脉冲 → P1～P4 Mode S Reply 的波形区 `Pulse Position` 和 `Pulse Width`；应答脉冲宽度 → 波形区 `Pulse Width`；应答数据脉冲组 → `DF Frame Data` 对应位的波形区 `Pulse Position`；脉冲上升时间 → 波形区 `Rise time`；脉冲下降时间 → 波形区 `Fall Time` |
-| 2.4.2.3.3 | 射频信号 | 脉冲幅度 | 脉冲幅度 → 同一 Mode S 应答内，波形区 `Pulse Power` 最大值 − 最小值 |
-| 2.4.2.3.4 |  |  |  |
-| 2.4.2.4 | 性能数据 | 应答比例 | 应答比例 → 按预期应答类型取 `% Reply (ATCRBS)` 或 `% Reply (Mode S)` |
-| 2.4.2.4 | 计时数据 | 抑制持续时间、应答有效率 | 抑制持续时间 → `% Reply` 恢复边界处，后续询问 P1 与抑制 P2 的波形区 `Pulse Position` 差值（【待确认】两个脉冲能否在同一时基下读取）；应答有效率 → 按预期应答类型取 `% Reply (ATCRBS)` 或 `% Reply (Mode S)` |
-| 2.4.2.5 | 应答数据 | 生成的应答、Mode C 应答 | 生成的应答 → `% Reply (ATCRBS)` / `% Reply (Mode S)`；Mode C 应答 → 【待确认】同时询问时如何单独识别 Mode C 应答 |
-| 2.4.2.5 | 状态数据 | 切换、同步相位反转 | 切换 → `% Reply (ATCRBS)`、`% Reply (Mode S)`；同步相位反转 → `P1-SPR`，用 `P1-P2` 或 `P1-P6` 换算相对间隔 |
-| 2.4.2.5 | 性能数据 | 应答率、脉冲持续时间 | 应答率 → 按预期应答类型取 `% Reply (ATCRBS)` 或 `% Reply (Mode S)`；脉冲持续时间 → 询问 `Pulse Width`（P1、P3 或 P4） |
-| 2.4.2.6 | 射频信号 | 非期望应答 | 非期望应答 → 无预期 Mode S 应答时取 `% Reply (Mode S)`，有预期 Mode S 应答时从 `Receiver Log` 识别额外或错误应答。 |
-| 2.4.2.6 | 计时数据 | 时间延迟 | 时间延迟 → **Step 6** 取同一时基下的从询问 P1 前沿 `Pulse Position` − 主应答末脉冲前沿 `Pulse Position` − 末脉冲实测 `Pulse Width`。主 Mode A 时，末脉冲为 `F2 ATCRBS Reply`（无 SPI），从询问取 `P1 Mode S Interrogation`。主 Mode S 时，末脉冲为 `DF Frame Data` 位 56 所在的实际脉冲，从询问取 `P1 ATCRBS Interrogation`。**恢复延迟**取从询问 P1 前沿相对主 Mode S 询问 SPR 的时间差，Step 7I 的参考点为抑制 P2 或全呼 P4。 |
-| 2.4.2.6 | 应答数据 | ATCRBS Mode A 代码、高度/Mode C 信息 | ATCRBS Mode A 代码 → `Mode A Code`；高度/Mode C 信息 → `Altitude (ft)` |
-| 2.4.2.6 | 状态数据 | 应答从询问 | 应答从询问 → 从询问预期应答对应的 `% Reply (ATCRBS)` 或 `% Reply (Mode S)`。Step 7F、7G 看两栏是否均为 0。 |
-| 2.4.2.7 | 性能数据 | 应答比、应答率效率 | 应答比 → 按预期应答类型取 `% Reply (ATCRBS)` 或 `% Reply (Mode S)`；应答率效率 → Step 10 的 `% Reply (ATCRBS)` |
-| 2.4.2.7 | 状态数据 | 应答机不应答 | 应答机不应答 → 受测通道的 `% Reply (ATCRBS)` 和 `% Reply (Mode S)` 均为 0（Step 6 仅检查 `% Reply (ATCRBS)` 为 0） |
-| 2.4.2.7 | 应答数据 | Mode S 专用全呼询问、ATCRBS 应答 | Mode S 专用全呼询问 → `Rcvd Data` 中与该询问配对且第 1～5 位为 `01011` 的应答；ATCRBS 应答 → `Receiver Log` 中的 `ATCRBS Reply` |
-| 2.4.2.8 | 性能数据 | 应答率 | 应答率 → `Receiver Log` 中非期望射频应答计数和时间戳 |
-| 2.4.2.9 | 射频信号 | 自检询问信号 | 自检询问信号 → `Power`（等效触发时的测试仪输出电平） |
-| 2.4.2.10 |  |  |  |
-| 2.4.2.11 | 性能数据 | 应答比率、应答延迟 | 应答比率 → 按 Top、Bottom 取对应类型的 `% Reply (ATCRBS)` 或 `% Reply (Mode S)`；应答延迟 → 按 Top、Bottom 取 `Reply Delay` |
-| 2.4.2.11 | 状态数据 | 应答信道、自发广播发送 | 应答信道 → `Antenna`；自发广播发送 → `Receiver Log` 中的对应广播帧 |
-| 2.4.2.12.1 | 应答数据 | AA 字段、AP 字段、RI 字段、初始 AA | AA 字段 → `Rcvd Data` 中适用应答的第 9～32 位；AP 字段 → `Rcvd Data` 中短应答第 33～56 位或长应答第 89～112 位；RI 字段 → `Rcvd Data` 中 DF=0/16 应答第 14～17 位；初始 AA → `Rcvd Data` 中初始 DF=11 应答第 9～32 位 |
-| 2.4.2.12.1 | 状态数据 | 错误状态、询问应答、诊断错误消息 | 错误状态 → UUT 诊断输出中的错误状态；询问应答 → `Receiver Log` 中的对应应答；诊断错误消息 → UUT 诊断输出中的错误消息 |
-| 2.4.2.12.2 | 应答数据 | 框架脉冲、AC 字段、高度报告、M 位、ID 字段 | 框架脉冲 → `F1 ATCRBS Reply` 和 `F2 ATCRBS Reply`；AC 字段 → `Rcvd Data` 中 DF=0/4/16/20 应答第 20～32 位；高度报告 → 解码 `Rcvd Data` 中 DF=0/4/16/20 应答第 20～32 位；M 位 → `Rcvd Data` 中 DF=0/4/16/20 应答第 26 位；ID 字段 → `Rcvd Data` 中 DF=5/21 应答第 20～32 位 |
-| 2.4.2.12.2 | 状态数据 | VS 字段 | VS 字段 → `Rcvd Data` 中 DF=0/16 应答第 6 位 |
-| 2.4.2.12.3 | 接口数据 | 上行接口字段、上行接口、上行接口数据 | 上行接口字段 → UUT 上行接口的对应字段；上行接口 → UUT 上行接口输出；上行接口数据 → UUT 上行接口采集的数据 |
-| 2.4.2.12.3 | 应答数据 | 置位的位、MB 字段 | 置位的位 → `Rcvd Data` 完整报文中该步骤要求核验的位（按应答格式区分协议设置位与接口插入位）；MB 字段 → `Rcvd Data` 中 DF=20/21 报文第 33～88 位 |
-| 2.4.2.12.3 | 状态数据 | 广播询问、不接受询问 | 广播询问 → UUT 上行接口报告中的广播标识；不接受询问 → UUT 上行接口中有无对应询问的数据输出 |
-| 2.4.2.12.4 | 接口数据 | 上行 ELM、询问机识别码、识别码 | 上行 ELM → UUT ELM 接口的上行 ELM 数据；询问机识别码 → UUT ELM 接口报告的询问机识别码；识别码 → UUT ELM 接口的对应识别码报告 |
-| 2.4.2.12.4 | 计时数据 | 段间隔 | 段间隔 → `Receiver Log` 中相邻 ELM 应答分段的时间戳之差 |
-| 2.4.2.12.6 | 应答数据 | DR 代码、第二条消息 | DR 代码 → `Rcvd Data` 中 DF=4/5/20/21 应答第 9～13 位；第二条消息 → `Rcvd Data` 中第二条 Comm-B 应答第 33～88 位 |
-| 2.4.2.12.6 | 状态数据 | UM 字段 | UM 字段 → `Rcvd Data` 中 DF=4/5/20/21 应答第 14～19 位 |
-| 2.4.2.12.7 | 应答数据 | DR 码 | DR 码 → `Rcvd Data` 中 DF=4/5/20/21 应答第 9～13 位 |
-| 2.4.2.13 | 计时数据 | 自发广播发送间隔 | 自发广播发送间隔 → `Receiver Log` 中相邻捕获自发广播的时间戳之差 |
-| 2.4.2.13 | 状态数据 | 顶部天线 | 顶部天线 → `Antenna`（Top） |
-| 2.4.2.13 | 应答数据 | 消息内容 | 消息内容 → `Rcvd Data` 中捕获自发广播的原始帧 |
-| 2.4.2.14 | 计时数据 | 自发广播发送间隔 | 自发广播发送间隔 → `Receiver Log` 中同类型扩展自发广播的相邻时间戳之差 |
-| 2.4.2.14 | 状态数据 | 顶部天线 | 顶部天线 → `Antenna`（Top） |
-| 2.4.2.14 | 应答数据 | ME字段 | ME字段 → `Rcvd Data` 中扩展自发广播第 33～88 位 |
-| 2.5.4.1.1 | 应答数据 | PI、AP | PI → `Rcvd Data` 中 DF=11 应答第 33～56 位；AP → `Rcvd Data` 中短应答第 33～56 位或长应答第 89～112 位 |
-| 2.5.4.1.2 | 应答数据 | AP、DP | AP → `Rcvd Data` 中短应答第 33～56 位或长应答第 89～112 位；DP → `Rcvd Data` 中启用 DP 的 DF=20/21 应答第 89～112 位 |
-| 2.5.4.2 | 状态数据 | 应答 | 应答 → `Receiver Log` 中有无与测试询问对应的 UUT 应答 |
-| 2.5.4.2 | 应答数据 | 应答格式 | 应答格式 → `Rcvd Data` 中报文第 1～5 位，DF=24 按第 1～2 位 `11` 识别 |
-| 2.5.4.3 | 应答数据 | CA | CA → `Rcvd Data` 中 DF=11 应答第 6～8 位 |
-| 2.5.4.4.1 |  |  |  |
-| 2.5.4.4.2 | 状态数据 | 非选择性锁定状态、II 或 SI 代码 | 非选择性锁定状态 → `Receiver Log` 中相应全呼询问的应答有无；II 或 SI 代码 → `UF=11` 询问的 `CL`、`IC` |
-| 2.5.4.5 | 状态数据 | 选择性锁定、非选择性锁定 | 选择性锁定 → `Receiver Log` 中各测试时刻指定 II/SI 的全呼应答有无；非选择性锁定 → `Receiver Log` 中各测试时刻非选择性全呼的应答有无 |
-| 2.5.4.6.1 | 计时数据 | 随机间隔、时间量化 | 随机间隔 → `Receiver Log` 中相邻捕获自发广播的时间戳之差；时间量化 → `Receiver Log` 中捕获自发广播间隔的量化 |
-| 2.5.4.6.1 | 应答数据 | 捕获自发广播 | 捕获自发广播 → `Receiver Log` 中的 DF=11 捕获自发广播 |
-| 2.5.4.6.1 | 状态数据 | 两个通道、天线顶部 | 两个通道 → `Antenna`（Top/Bottom）；天线顶部 → `Antenna`（Top） |
-| 2.5.4.6.2.1 | 应答数据 | 扩展自发广播、扩展自发广播类型 | 扩展自发广播 → `Receiver Log` 中的对应扩展自发广播；扩展自发广播类型 → `Rcvd Data` 中扩展自发广播第 33～88 位（【待确认】各报文类型的识别位按适用的扩展自发广播格式规范核对） |
-| 2.5.4.6.2.1 | 状态数据 | 两个通道、天线顶部 | 两个通道 → `Antenna`（Top/Bottom）；天线顶部 → `Antenna`（Top） |
-| 2.5.4.6.2.2 | 应答数据 | MB 字段、ME 字段、SCS 子字段、ACS 和监视状态字段、TRS 和 ATS 子字段 | MB 字段 → `Rcvd Data` 中 Comm-B 应答第 33～88 位；ME 字段 → `Rcvd Data` 中扩展自发广播第 33～88 位；SCS 子字段 → `Rcvd Data` 中数据链能力报告提取步骤收到的 Comm-B 应答第 66 位；ACS 和监视状态字段 → `Rcvd Data` 中空中位置扩展自发广播第 41～52 位和第 38～39 位；TRS 和 ATS 子字段 → `Rcvd Data` 中自发广播状态报告提取步骤收到的 Comm-B 应答第 33～34 位和第 35 位 |
-| 2.5.4.6.2.2 | 状态数据 | 捕获自发广播、扩展自发广播 | 捕获自发广播 → `Receiver Log` 中的捕获自发广播；扩展自发广播 → `Receiver Log` 中的扩展自发广播 |
-| 2.5.4.6.3 | 应答数据 | CA、FS 字段、捕获自发广播 | CA → `Rcvd Data` 中 DF=11/17 报文第 6～8 位；FS 字段 → `Rcvd Data` 中 DF=4/5/20/21 应答第 6～8 位；捕获自发广播 → `Receiver Log` 中的 DF=11 捕获自发广播 |
-| 2.5.4.6.3 | 性能数据 | 正确速率 | 正确速率 → `Receiver Log` 中各类广播的计数 ÷ 观测时间 |
-| 2.5.4.6.3 | 状态数据 | 两副天线、顶部和底部天线 | 两副天线 → `Antenna`（Top/Bottom）；顶部和底部天线 → `Antenna`（Top/Bottom） |
-| 2.5.4.7 | 应答数据 | FS 字段、VS、SSS | FS 字段 → `Rcvd Data` 中 DF=4/5/20/21 应答第 6～8 位；VS → `Rcvd Data` 中 DF=0/16 应答第 6 位；SSS → `Rcvd Data` 中空中位置扩展自发广播第 38～39 位 |
-| 2.5.4.7 | 计时数据 | 持续时间 | 持续时间 → `Receiver Log` 中 FS 或识别状态起止事件的时间戳之差 |
-| 2.5.4.8 | 应答数据 | II 或 SI、所提取的代码 | II 或 SI → 前一次全呼询问的 `CL`、`IC`（ATCRBS/Mode S 全呼对应代码 0）；所提取的代码 → 解码 `Rcvd Data` 中 DF=11 应答第 33～56 位 |
-| 2.5.4.9 | 状态数据 | 所有格式 | 所有格式 → `Receiver Log` 中各询问格式对应的应答有无 |
-| 2.5.4.9 | 应答数据 | AA 字段、AP 字段、诊断错误消息 | AA 字段 → `Rcvd Data` 中适用应答的第 9～32 位；AP 字段 → `Rcvd Data` 中短应答第 33～56 位或长应答第 89～112 位；诊断错误消息 → UUT 诊断输出中的错误消息 |
-| 2.5.4.10 | 应答数据 | 高度字段、“Q”位和“M”位 | 高度字段 → `Rcvd Data` 中 DF=0/4/16/20 应答第 20～32 位，空中位置扩展自发广播第 41～52 位；“Q”位和“M”位 → `Rcvd Data` 中 DF=0/4/16/20 应答第 28 位和第 26 位（第 26 位为 0 时，第 28 位表示 Q），扩展自发广播的对应位【待确认】 |
-| 2.5.4.10 | 状态数据 | 高度源、25 英尺高度 | 高度源 → UUT 各高度源的已知输入值与应答中报告的高度比对；25 英尺高度 → `Rcvd Data` 中 DF=0/4/16/20 应答第 20～32 位，按第 26、28 位及适用编码解读 |
-| 2.5.4.11 | 应答数据 | 所有测试图样 | 所有测试图样 → ATCRBS 图样取 `Mode A Code`，Mode S 图样取 `Rcvd Data` 中 DF=5/21 应答第 20～32 位 |
-| 2.5.4.12 | 应答数据 | RI 字段 | RI 字段 → `Rcvd Data` 中 DF=0/16 应答第 14～17 位 |
-| 2.5.4.13 | 性能数据 | 应答数 | 应答数 → `Receiver Log` 中的有效应答计数 |
-| 2.5.4.15 | 接口数据 | 上行内容、发送顺序 | 上行内容 → UUT 上行接口数据；发送顺序 → UUT 上行接口事件顺序 |
-| 2.5.4.16 | 接口数据 | 上行接口 | 上行接口 → UUT 上行接口的数据输出有无 |
-| 2.5.4.17 | 应答数据 | 按插入的位、MV 字段 | 按插入的位 → `Rcvd Data` 中 DF=0/16 应答第 9～11 位及适用条件下的第 15～17 位，DF=16 的插入图样另按对应步骤核对第 41～58 位；MV 字段 → `Rcvd Data` 中 DF=16 应答第 33～88 位 |
-| 2.5.4.18 | 状态数据 | 协议、定时器 | 协议 → `Rcvd Data` 中 DF=4/5/20/21 应答第 9～13 位和第 14～19 位，以及 DF=20/21 应答第 33～88 位；定时器 → `Receiver Log` 的 `Rcvd Time`（按 IIS 配对。【待确认】启动、重启和到期分别对应哪条记录） |
-| 2.5.4.18 | 应答数据 | 询问模式 | 询问模式 → `Receiver Log` 中的 RGS 发射询问原始报文 |
-| 2.5.4.18a | 应答数据 | UM 字段、IIS | UM 字段 → `Rcvd Data` 中 DF=4/5/20/21 应答第 14～19 位；IIS → `Rcvd Data` 中携带 IIS 的 DF=4/5/20/21 应答第 14～17 位 |
-| 2.5.4.18a | 状态数据 | B 定时器 | B 定时器 → `Receiver Log` 的 `Rcvd Time`（按 IIS 配对，以其他 II 的应答是否表明消息可用识别到期。【待确认】起点对应哪条记录） |
-| 2.5.4.19 |  |  |  |
-| 2.5.4.20 | 应答数据 | 报告内容 | 报告内容 → `Rcvd Data` 中相应 Comm-B 应答第 33～88 位 |
-| 2.5.4.21 | 状态数据 | 模式、预留状态 | 模式 → `Rcvd Data` 中提取到的 Comm-B 应答第 33～88 位；预留状态 → `Receiver Log` 中按 IIS 配对的 Comm-B 询问与应答，取应答第 14～19 位及 DF=20/21 应答第 33～88 位核对既有预约 |
-| 2.5.4.21 | 应答数据 | B 消息 | B 消息 → `Rcvd Data` 中 Comm-B 应答第 33～88 位 |
-| 2.5.4.21a | 应答数据 | DR 码、Comm-B 广播消息 | DR 码 → `Rcvd Data` 中 DF=4/5/20/21 应答第 9～13 位；Comm-B 广播消息 → `Rcvd Data` 中提取到的 Comm-B 应答第 33～88 位 |
-| 2.5.4.21a | 计时数据 | 广播时间 | 广播时间 → `Receiver Log` 中 DR 广播通告和对应 Comm-B 提取应答的 `Rcvd Time`（按 II 匹配） |
-| 2.5.4.22 | 应答数据 | BDS 码、接收顺序、MB 字段 | BDS 码 → 适用 BDS 标识的 Comm-B 应答取 `Rcvd Data` 第 33～40 位，地面发起消息按提取询问的 RR/DI/RRS 与对应应答配对；接收顺序 → `Receiver Log` 的时间戳；MB 字段 → `Rcvd Data` 中 DF=20/21 报文第 33～88 位 |
-| 2.5.4.22 | 状态数据 | 缓冲器 | 缓冲器 → `Rcvd Data` 中各次提取的 Comm-B 应答第 33～88 位及返回顺序 |
-| 2.5.4.23 | 状态数据 | B 位插入、IIS 和 IDS 插入 | B 位插入 → UUT 接口输入与 `Rcvd Data` 中 DF=4/5/20/21 应答第 9～13 位的 DR=1 编码比对；IIS 和 IDS 插入 → UUT 接口输入与 `Rcvd Data` 中携带 IIS/IDS 的 DF=4/5/20/21 应答第 14～17 位和第 18～19 位比对 |
-| 2.5.4.24 | 应答数据 | UM 字段、TAS 字段 | UM 字段 → `Rcvd Data` 中 DF=4/5/20/21 应答第 14～19 位；TAS 字段 → `Rcvd Data` 中携带 TAS 的 DF=24 应答第 17～32 位 |
-| 2.5.4.25 | 接口数据 | 16 分段 ELM | 16 分段 ELM → UUT 上行 ELM 接口的 16 段重组数据 |
-| 2.5.4.25 | 计时数据 | 四秒间隔 | 四秒间隔 → UUT 上行 ELM 接口交付完整 16 分段消息的时间戳 |
-| 2.5.4.26 | 应答数据 | DR 字段、UM 字段、ND、MD 字段、Comm-B | DR 字段 → `Rcvd Data` 中 DF=4/5/20/21 应答第 9～13 位；UM 字段 → `Rcvd Data` 中 DF=4/5/20/21 应答第 14～19 位；ND → `Rcvd Data` 中 DF=24 应答第 5～8 位；MD 字段 → `Rcvd Data` 中 DF=24 应答第 9～88 位；Comm-B → `Receiver Log` 中对应的 Comm-B 应答 |
-| 2.5.4.27 | 状态数据 | 预约条件 | 预约条件 → `Receiver Log` 中按 IIS 配对的提取询问和应答，核对 DF=4/5/20/21 应答第 14～19 位及 DF=24 应答第 9～88 位 |
-| 2.5.4.28 | 应答数据 | MD 模式、输入内容 | MD 模式 → `Rcvd Data` 中 DF=24 应答第 9～88 位；输入内容 → 测试时写入 UUT 下行接口的 MD 图样 |
-| 2.5.4.30 | 应答数据 | TCAS 状态、灵敏度等级、RI 和 SL 字段 | TCAS 状态 → `Rcvd Data` 中 DF=0/16 应答第 14～17 位；灵敏度等级 → `Rcvd Data` 中 DF=0/16 应答第 9～11 位；RI 和 SL 字段 → `Rcvd Data` 中 DF=0/16 应答第 14～17 位和第 9～11 位 |
-| 2.5.4.30 | 接口数据 | IIS 和 SLC 子字段 | IIS 和 SLC 子字段 → UUT 应答机/TCAS 接口的 IIS 和 SLC |
-| 2.5.4.31.2 | 应答数据 | “TCAS 位”、ARA、RAC、RAT（=0）、MTE、TTI 和 TID | “TCAS 位” → `Rcvd Data` 中 DF=4/5/20/21 应答第 12 位；ARA → `Rcvd Data` 中 DF=20/21 的 RA 报告应答第 41～54 位；RAC → `Rcvd Data` 中 DF=20/21 的 RA 报告应答第 55～58 位；RAT（=0） → `Rcvd Data` 中 DF=20/21 的 RA 报告应答第 59 位；MTE → `Rcvd Data` 中 DF=20/21 的 RA 报告应答第 60 位；TTI 和 TID → `Rcvd Data` 中 DF=20/21 的 RA 报告应答第 61～62 位和第 63～88 位 |
-| 2.5.4.31.2 | 计时数据 | 48±1 秒 | 48±1 秒 → 接口数据序列起点至 `Receiver Log` 中 DF=20 应答第 12 位首次清零的时间差 |
-| 2.5.4.32.3 | 应答数据 | RI、位 48、位 69、70、71 和 72 | RI → `Rcvd Data` 中 DF=0 应答第 14～17 位；位 48 → `Rcvd Data` 中 DF=20/21 完整帧的位 48；位 69 → `Rcvd Data` 中 DF=20/21 完整帧的位 69；70 → `Rcvd Data` 中 DF=20/21 完整帧的位 70；71 和 72 → `Rcvd Data` 中 DF=20/21 完整帧的位 71 和 72 |
-| 2.5.4.33 | 应答数据 | “TCAS 位”、ARA、位 48、位 69、70、71、72 | “TCAS 位” → `Rcvd Data` 中 DF=20 应答第 12 位；ARA → `Rcvd Data` 中 DF=20 的 RA 报告应答第 41～54 位；位 48 → `Rcvd Data` 中 DF=20 完整帧的位 48；位 69 → `Rcvd Data` 中 DF=20 完整帧的位 69；70 → `Rcvd Data` 中 DF=20 完整帧的位 70；71 → `Rcvd Data` 中 DF=20 完整帧的位 71；72 → `Rcvd Data` 中 DF=20 完整帧的位 72 |
-| 2.5.4.34.2 | 应答数据 | DF=16 应答、VDS | DF=16 应答 → `Rcvd Data` 中第 1～5 位为 `10000` 的应答；VDS → 该 DF=16 应答第 33～40 位 |
-| 2.5.4.34.2 | 接口数据 | MU 字段 | MU 字段 → UUT 应答机/TCAS 接口的 MU 数据 |
-| 2.5.4.35 | 应答数据 | DF=16 协调应答消息 | DF=16 协调应答消息 → `Rcvd Data` 中的 DF=16 协调应答 |
-| 2.5.4.35 | 接口数据 | MU 字段 | MU 字段 → UUT 应答机/TCAS 接口的 MU 数据 |
-| 2.5.4.36 | 应答数据 | 有效协调应答消息 | 有效协调应答消息 → `Rcvd Data` 中的有效 DF=16 协调应答 |
-| 2.5.4.36 | 接口数据 | 接收到的协调信息 | 接收到的协调信息 → UUT 应答机/TCAS 接口的协调信息 |
-| 2.5.4.37 | 应答数据 | 有效应答 | 有效应答 → `Receiver Log` 中与询问配对的 UUT 应答，格式和内容取自 `Rcvd Data` |
-| 2.5.4.37 | 接口数据 | 收到顺序 | 收到顺序 → UUT 应答机/TCAS 接口的交付事件顺序 |
-| 2.5.4.37 | 性能数据 | 询问数量 | 询问数量 → `Receiver Log` 中与 UF=16 询问配对的有效应答计数 |
-| 2.5.4.38 | 计时数据 | 经过时间 | 经过时间 → UF=16 到达 UUT 射频输入与 TCAS 测试单元收到接口消息的时间戳之差（【待确认】如何在同一时基下采集两端事件） |
-| 2.5.4.39 | 应答数据 | CC 字段、MV 字段内容 | CC 字段 → `Rcvd Data` 中 DF=0 应答第 7 位；MV 字段内容 → `Rcvd Data` 中 DF=16 应答第 33～88 位 |
-| 2.6.3.2 |  |  |  |
-| 2.6.3.2.1 | 应答数据 | DF=20 应答、BDS | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；BDS → `Rcvd Data` 中 DF=20 报文第 33～40 位 |
-| 2.6.3.2.2 | 应答数据 | DF=20 应答、S 模式子网版本号 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；S 模式子网版本号 → `Rcvd Data` 中 DF=20 报文第 49～55 位 |
-| 2.6.3.2.3 | 应答数据 | 位 57 | 位 57 → `Rcvd Data` 中 DF=20 报文第 57 位 |
-| 2.6.3.2.4 | 应答数据 | AIS | AIS → `Rcvd Data` 中 DF=20 报文第 65 位 |
-| 2.6.3.2.5 | 应答数据 | 监视识别符 | 监视识别符 → `Rcvd Data` 中 DF=20 报文第 67 位 |
-| 2.6.3.2.6 | 应答数据 | 共用 GICB 能力报告 | 共用 GICB 能力报告 → `Rcvd Data` 中 DF=20 报文第 68 位 |
-| 2.6.4.2 |  |  |  |
-| 2.6.4.2.1 | 应答数据 | DF=20 应答、MB字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位 |
-| 2.6.5.2.1 | 应答数据 | MB 字段 | MB 字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位 |
-| 2.6.5.3 | 应答数据 | MB字段 | MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位 |
-| 2.6.5.4 | 应答数据 | MB字段 | MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位 |
-| 2.6.5.5 | 应答数据 | MB字段 | MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位 |
-| 2.6.5.6 | 应答数据 | MB字段 | MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位 |
-| 2.6.6.1 | 应答数据 | DF=20 应答、DR、MB字段、AIS、监视识别符 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；DR → `Rcvd Data` 中 DF=20 应答第 9～13 位；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；AIS → `Rcvd Data` 中该步骤收到的 DF=20 应答第 65 位；监视识别符 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 67 位 |
-| 2.6.6.1 | 计时数据 | 测试计时器 | 测试计时器 → `Receiver Log` 中该步骤指定的应答或 DR 通告的时间戳 |
-| 2.6.6.2 | 应答数据 | DF=20 应答、DR、MB字段、AIS | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；DR → `Rcvd Data` 中 DF=20 应答第 9～13 位；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；AIS → `Rcvd Data` 中该步骤收到的 DF=20 应答第 65 位 |
-| 2.6.6.3 | 应答数据 | DF=20 应答、DR、MB字段、AIS | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；DR → `Rcvd Data` 中 DF=20 应答第 9～13 位；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；AIS → `Rcvd Data` 中该步骤收到的 DF=20 应答第 65 位 |
-| 2.6.6.4 | 应答数据 | DF=20 应答、DR、MB 字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；DR → `Rcvd Data` 中 DF=20 应答第 9～13 位；MB 字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位 |
-| 2.6.6.5 | 应答数据 | DF=20 应答、MB字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位 |
-| 2.6.6.6 | 应答数据 | DF=20 应答、MB字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位 |
-| 2.6.6.7 | 应答数据 | DF=20 应答、MB字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位 |
-| 2.6.6.8 | 应答数据 | DF=20 应答、MB字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位 |
-| 2.7.1.2 |  |  |  |
-| 2.7.1.2.1 | 应答数据 | BDS子字段 | BDS子字段 → `Rcvd Data` 中 DF=20 报文第 33～40 位 |
-| 2.7.1.2.2 | 应答数据 | MB字段 | MB字段 → `Rcvd Data` 中 DF=20 报文第 49～55 位（子网版本号） |
-| 2.7.1.2.3 | 应答数据 | MB字段 | MB字段 → `Rcvd Data` 中 DF=20 报文第 57 位 |
-| 2.7.1.2.4 | 应答数据 | MB字段 | MB字段 → `Rcvd Data` 中 DF=20 报文第 67 位（SI 能力） |
-| 2.7.1.2.5 | 应答数据 | MB字段 | MB字段 → `Rcvd Data` 中 DF=20 报文第 68 位（共用 GICB 能力报告） |
-| 2.7.2.2 | 应答数据 | DF=20 应答、MB字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位 |
-| 2.7.3.2.1 | 应答数据 | MB字段 | MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位 |
-| 2.7.3.2.7 | 应答数据 | MB字段 | MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位 |
-| 2.7.4.1 | 应答数据 | MB字段 | MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位 |
-| 2.7.4.2 | 应答数据 | MB字段 | MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位 |
-| 2.7.4.3 | 应答数据 | MB字段 | MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位 |
-| 2.7.5.1 | 应答数据 | BDS子字段、MB字段 | BDS子字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位（该初始条件核对整段数据）；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位 |
-| 2.7.5.2 | 应答数据 | DF=20 应答、DR、MB字段、AIS子字段、SIC子字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；DR → `Rcvd Data` 中 DF=20 应答第 9～13 位；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；AIS子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 65 位；SIC子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 67 位 |
-| 2.7.5.2 | 计时数据 | 测试计时器 | 测试计时器 → `Receiver Log` 中本轮 `DR` 进入及退出广播通告状态的 DF=20 应答 `Rcvd Time` 之差 |
-| 2.7.5.3 | 应答数据 | MB字段、DF=20 应答 | MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文 |
-| 2.7.5.4 | 应答数据 | MB字段、DF=20 应答 | MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文 |
-| 2.7.5.5 | 应答数据 | MB字段、DF=20 应答 | MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文 |
-| 2.7.5.6 | 应答数据 | DF=20 应答、MB字段、DR、AIS子字段、SIC子字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；DR → `Rcvd Data` 中 DF=20 应答第 9～13 位；AIS子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 65 位；SIC子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 67 位 |
-| 2.7.5.6 | 计时数据 | 测试计时器 | 测试计时器 → `Receiver Log` 中本轮 `DR` 进入及退出广播通告状态的 DF=20 应答 `Rcvd Time` 之差 |
-| 2.7.5.7 | 应答数据 | DF=20 应答、MB字段、DR、AIS子字段、SIC子字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；DR → `Rcvd Data` 中 DF=20 应答第 9～13 位；AIS子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 65 位；SIC子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 67 位 |
-| 2.7.5.7 | 计时数据 | 测试计时器 | 测试计时器 → `Receiver Log` 中本轮 `DR` 进入及退出广播通告状态的 DF=20 应答 `Rcvd Time` 之差 |
-| 2.7.5.8 |  |  |  |
-| 2.7.5.9 | 应答数据 | DF=20 应答、MB字段、DR、AIS子字段、SIC子字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；DR → `Rcvd Data` 中 DF=20 应答第 9～13 位；AIS子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 65 位；SIC子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 67 位 |
-| 2.7.5.9 | 计时数据 | 测试计时器 | 测试计时器 → `Receiver Log` 中本轮 `DR` 进入及退出广播通告状态的 DF=20 应答 `Rcvd Time` 之差 |
-| 2.7.5.10 |  |  |  |
-| 2.7.5.11 | 应答数据 | DF=20 应答、MB字段、DR、AIS子字段、SIC子字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；DR → `Rcvd Data` 中 DF=20 应答第 9～13 位；AIS子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 65 位；SIC子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 67 位 |
-| 2.7.5.11 | 计时数据 | 测试计时器 | 测试计时器 → `Receiver Log` 中本轮 `DR` 进入及退出广播通告状态的 DF=20 应答 `Rcvd Time` 之差 |
-| 2.7.5.12 |  |  |  |
-| 2.7.5.13 | 应答数据 | DF=20 应答、DR、MB字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；DR → `Rcvd Data` 中 DF=20 应答第 9～13 位；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位 |
-| 2.7.5.14 | 应答数据 | DF=20 应答、MB字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位 |
-| 2.7.5.15 | 应答数据 | DF=20 应答、DR、MB字段、AIS子字段、SIC子字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；DR → `Rcvd Data` 中 DF=20 应答第 9～13 位；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；AIS子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 65 位；SIC子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 67 位 |
-| 2.7.5.15 | 计时数据 | 测试计时器 | 测试计时器 → `Receiver Log` 中本轮 `DR` 进入及退出广播通告状态的 DF=20 应答 `Rcvd Time` 之差 |
-| 2.7.6.1 | 应答数据 | BDS子字段、DF=20 应答、AIS子字段、MB字段 | BDS子字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位（该初始条件核对整段数据）；DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；AIS子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 65 位；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位 |
-| 2.7.6.2 | 应答数据 | DF=20 应答、DR、MB字段、SIC子字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；DR → `Rcvd Data` 中 DF=20 应答第 9～13 位；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；SIC子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 67 位 |
-| 2.7.6.2 | 计时数据 | 测试计时器 | 测试计时器 → `Receiver Log` 中本轮 `DR` 进入及退出广播通告状态的 DF=20 应答 `Rcvd Time` 之差 |
-| 2.7.6.3 | 应答数据 | DF=20 应答、MB字段、DR字段、SIC子字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；DR字段 → `Rcvd Data` 中 DF=20 应答第 9～13 位；SIC子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 67 位 |
-| 2.7.6.3 | 计时数据 | 测试计时器 | 测试计时器 → `Receiver Log` 中本轮 `DR` 进入及退出广播通告状态的 DF=20 应答 `Rcvd Time` 之差 |
-| 2.7.6.4 | 应答数据 | DF=20 应答、MB字段、DR、SIC子字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；DR → `Rcvd Data` 中 DF=20 应答第 9～13 位；SIC子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 67 位 |
-| 2.7.6.4 | 计时数据 | 测试计时器 | 测试计时器 → `Receiver Log` 中本轮 `DR` 进入及退出广播通告状态的 DF=20 应答 `Rcvd Time` 之差 |
-| 2.7.6.5 |  |  |  |
-| 2.7.6.6 | 应答数据 | DF=20 应答、DR、MB字段、SIC子字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；DR → `Rcvd Data` 中 DF=20 应答第 9～13 位；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；SIC子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 67 位 |
-| 2.7.6.6 | 计时数据 | 测试计时器 | 测试计时器 → `Receiver Log` 中本轮 `DR` 进入及退出广播通告状态的 DF=20 应答 `Rcvd Time` 之差 |
-| 2.7.6.7 |  |  |  |
-| 2.7.6.8 | 应答数据 | DF=20 应答、MB字段、DR、SIC子字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；DR → `Rcvd Data` 中 DF=20 应答第 9～13 位；SIC子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 67 位 |
-| 2.7.6.8 | 计时数据 | 测试计时器 | 测试计时器 → `Receiver Log` 中本轮 `DR` 进入及退出广播通告状态的 DF=20 应答 `Rcvd Time` 之差 |
-| 2.7.6.9 |  |  |  |
-| 2.7.6.10 | 应答数据 | DF=20 应答、MB字段、DR字段、SIC子字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；DR字段 → `Rcvd Data` 中 DF=20 应答第 9～13 位；SIC子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 67 位 |
-| 2.7.6.10 | 计时数据 | 测试计时器 | 测试计时器 → `Receiver Log` 中本轮 `DR` 进入及退出广播通告状态的 DF=20 应答 `Rcvd Time` 之差 |
-| 2.7.6.11 |  |  |  |
-| 2.7.6.12 | 应答数据 | DF=20 应答、DR、MB字段、SIC子字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；DR → `Rcvd Data` 中 DF=20 应答第 9～13 位；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；SIC子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 67 位 |
-| 2.7.6.12 | 计时数据 | 测试计时器 | 测试计时器 → `Receiver Log` 中本轮 `DR` 进入及退出广播通告状态的 DF=20 应答 `Rcvd Time` 之差 |
-| 2.7.6.13 | 应答数据 | DF=20 应答、MB字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位 |
-| 2.7.6.14 | 应答数据 | DF=20 应答、MB字段、DR字段、SIC子字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；DR字段 → `Rcvd Data` 中 DF=20 应答第 9～13 位；SIC子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 67 位 |
-| 2.7.6.14 | 计时数据 | 测试计时器 | 测试计时器 → `Receiver Log` 中本轮 `DR` 进入及退出广播通告状态的 DF=20 应答 `Rcvd Time` 之差 |
-| 2.7.7.1 | 应答数据 | BDS子字段、DF=20 应答、AIS子字段、MB字段 | BDS子字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位（该初始条件核对整段数据）；DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；AIS子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 65 位；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位 |
-| 2.7.7.2 | 应答数据 | DF=20 应答、MB字段、DR字段、SIC子字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；DR字段 → `Rcvd Data` 中 DF=20 应答第 9～13 位；SIC子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 67 位 |
-| 2.7.7.2 | 计时数据 | 测试计时器 | 测试计时器 → `Receiver Log` 中本轮 `DR` 进入及退出广播通告状态的 DF=20 应答 `Rcvd Time` 之差 |
-| 2.7.7.3 | 应答数据 | DF=20 应答、MB字段、DR字段、SIC子字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；DR字段 → `Rcvd Data` 中 DF=20 应答第 9～13 位；SIC子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 67 位 |
-| 2.7.7.3 | 计时数据 | 测试计时器 | 测试计时器 → `Receiver Log` 中本轮 `DR` 进入及退出广播通告状态的 DF=20 应答 `Rcvd Time` 之差 |
-| 2.7.7.4 | 应答数据 | DF=20 应答、DR、MB字段、SIC子字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；DR → `Rcvd Data` 中 DF=20 应答第 9～13 位；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；SIC子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 67 位 |
-| 2.7.7.4 | 计时数据 | 测试计时器 | 测试计时器 → `Receiver Log` 中本轮 `DR` 进入及退出广播通告状态的 DF=20 应答 `Rcvd Time` 之差 |
-| 2.7.7.5 |  |  |  |
-| 2.7.7.6 | 应答数据 | DF=20 应答、MB字段、DR字段、SIC子字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；DR字段 → `Rcvd Data` 中 DF=20 应答第 9～13 位；SIC子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 67 位 |
-| 2.7.7.6 | 计时数据 | 测试计时器 | 测试计时器 → `Receiver Log` 中本轮 `DR` 进入及退出广播通告状态的 DF=20 应答 `Rcvd Time` 之差 |
-| 2.7.7.7 |  |  |  |
-| 2.7.7.8 | 应答数据 | DF=20 应答、DR、MB字段、SIC子字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；DR → `Rcvd Data` 中 DF=20 应答第 9～13 位；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；SIC子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 67 位 |
-| 2.7.7.8 | 计时数据 | 测试计时器 | 测试计时器 → `Receiver Log` 中本轮 `DR` 进入及退出广播通告状态的 DF=20 应答 `Rcvd Time` 之差 |
-| 2.7.7.9 |  |  |  |
-| 2.7.7.10 | 应答数据 | DF=20 应答、MB字段、DR字段、SIC子字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；DR字段 → `Rcvd Data` 中 DF=20 应答第 9～13 位；SIC子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 67 位 |
-| 2.7.7.10 | 计时数据 | 测试计时器 | 测试计时器 → `Receiver Log` 中本轮 `DR` 进入及退出广播通告状态的 DF=20 应答 `Rcvd Time` 之差 |
-| 2.7.7.11 |  |  |  |
-| 2.7.7.12 | 应答数据 | DF=20 应答、DR、MB字段、SIC子字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；DR → `Rcvd Data` 中 DF=20 应答第 9～13 位；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；SIC子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 67 位 |
-| 2.7.7.12 | 计时数据 | 测试计时器 | 测试计时器 → `Receiver Log` 中本轮 `DR` 进入及退出广播通告状态的 DF=20 应答 `Rcvd Time` 之差 |
-| 2.7.7.13 | 应答数据 | DF=20 应答、MB字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位 |
-| 2.7.7.14 | 应答数据 | DF=20 应答、DR、MB字段、SIC子字段 | DF=20 应答 → `Rcvd Data` 中第 1～5 位为 `10100` 的报文；DR → `Rcvd Data` 中 DF=20 应答第 9～13 位；MB字段 → `Rcvd Data` 中 DF=20 报文第 33～88 位；SIC子字段 → `Rcvd Data` 中该步骤收到的 DF=20 应答第 67 位 |
-| 2.7.7.14 | 计时数据 | 测试计时器 | 测试计时器 → `Receiver Log` 中本轮 `DR` 进入及退出广播通告状态的 DF=20 应答 `Rcvd Time` 之差 |
+| 2.4.2.1 | Step 1 | 应答比 | `Reply Information` → `% Reply (ATCRBS)` |
+| 2.4.2.1 | Step 1 | 射频输入电平变化量 | `Power` |
+| 2.4.2.1 | Step 1 | 最大射频输入电平 | `Power` |
+| 2.4.2.1 | Step 2 | 应答比 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.1 | Step 2 | MTL | `Power` |
+| 2.4.2.1 | Step 2 | MTL 变化量 | `Power` |
+| 2.4.2.1 | Step 3 | 应答比 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.1 | Step 4 | 应答比 | `Reply Information` → `% Reply (ATCRBS)` |
+| 2.4.2.1 | Step 4 | 边界频率 | `Frequency` |
+| 2.4.2.1 | Step 5 | 应答比 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.1 | Step 6 | 应答比 | `Reply Information` → `% Reply (Mode S)` |
+| 2.4.2.1 | Step 6 | MTL | `Power` |
+| 2.4.2.1 | Step 7 | 应答比 | `Reply Information` → `% Reply (Mode S)` |
+| 2.4.2.1 | Step 8 | 应答比 | `Reply Information` → `% Reply (Mode S)` |
+| 2.4.2.1 | Step 9 | 杂散 ATCRBS 应答比 | `Reply Information` → `% Reply (ATCRBS)` |
+| 2.4.2.1 | Step 9 | 平均杂散 ATCRBS 应答比 | `Reply Information` → `% Reply (ATCRBS)` |
+| 2.4.2.2.1 | - | 最大发射频率 | `Transponder Measurements Screen` → `Error` |
+| 2.4.2.2.1 | - | 最小发射频率 | `Transponder Measurements Screen` → `Error` |
+| 2.4.2.2.1 | - | 发射频率偏移 | `Transponder Measurements Screen` → `Error` |
+| 2.4.2.2.2 | Step 1 | 最小 RF 峰值输出功率 | `Transponder Measurements Screen` → `Pulse Power` |
+| 2.4.2.2.2 | Step 1 | 最大 RF 峰值输出功率 | `Transponder Measurements Screen` → `Pulse Power` |
+| 2.4.2.2.2 | Step 2 | 最小 RF 峰值输出功率 | `Transponder Measurements Screen` → `Pulse Power` |
+| 2.4.2.2.2 | Step 2 | 最大 RF 峰值输出功率 | `Transponder Measurements Screen` → `Pulse Power` |
+| 2.4.2.2.2 | Step 3 | 最小 RF 峰值输出功率 | `Transponder Measurements Screen` → `Pulse Power` |
+| 2.4.2.2.2 | Step 3 | 最大 RF 峰值输出功率 | `Transponder Measurements Screen` → `Pulse Power` |
+| 2.4.2.2.2 | Step 4 | 最小 RF 峰值输出功率 | 跳过 |
+| 2.4.2.2.2 | Step 4 | 最大 RF 峰值输出功率 | 跳过 |
+| 2.4.2.2.3 | - | 非发射期间射频输出功率 | RGS 无对应项（频谱分析仪） |
+| 2.4.2.2.4 | Step 1 | ATCRBS 应答率 | `Transponder Receiver Screen` → `Type`、`Rcvd Time` |
+| 2.4.2.2.4 | Step 1 | Mode S 应答率 | `Transponder Receiver Screen` → `Type`、`Rcvd Time` |
+| 2.4.2.2.4 | Step 1 | 输出功率 | `Transponder Measurements Screen` → `Pulse Power` |
+| 2.4.2.2.4 | Step 1 | 发射频率 | `Transponder Measurements Screen` → `Error` |
+| 2.4.2.2.4 | Step 2 | ATCRBS 应答率 | `Transponder Receiver Screen` → `Type`、`Rcvd Time` |
+| 2.4.2.2.4 | Step 2 | Mode S 应答率 | `Transponder Receiver Screen` → `Type`、`Rcvd Time` |
+| 2.4.2.2.4 | Step 2 | 输出功率 | `Transponder Measurements Screen` → `Pulse Power` |
+| 2.4.2.2.4 | Step 2 | 发射频率 | `Transponder Measurements Screen` → `Error` |
+| 2.4.2.2.4 | Step 3 | ATCRBS 应答率 | `Transponder Receiver Screen` → `Type`、`Rcvd Time` |
+| 2.4.2.2.4 | Step 3 | Mode S 应答率 | `Transponder Receiver Screen` → `Type`、`Rcvd Time` |
+| 2.4.2.2.4 | Step 3 | 输出功率 | `Transponder Measurements Screen` → `Pulse Power` |
+| 2.4.2.2.4 | Step 3 | 发射频率 | `Transponder Measurements Screen` → `Error` |
+| 2.4.2.2.4 | Step 4 | ATCRBS 应答率 | `Transponder Receiver Screen` → `Type`、`Rcvd Time` |
+| 2.4.2.2.4 | Step 4 | Mode S 应答率 | `Transponder Receiver Screen` → `Type`、`Rcvd Time` |
+| 2.4.2.2.4 | Step 4 | 输出功率 | `Transponder Measurements Screen` → `Pulse Power` |
+| 2.4.2.2.4 | Step 4 | 发射频率 | `Transponder Measurements Screen` → `Error` |
+| 2.4.2.2.5 | - | - | - |
+| 2.4.2.2.5 | Step 1 | 应答计数 | `Transponder Receiver Screen` → `Type`、`Rcvd Time` |
+| 2.4.2.2.5 | Step 1 | 应答率限制 | `Transponder Receiver Screen` → `Type`、`Rcvd Time` |
+| 2.4.2.2.5 | Step 2 | 应答比 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.3.1 | Step 1 | 应答脉冲相对首框架脉冲间隔 | `Transponder Measurements Screen` → `Pulse Position` |
+| 2.4.2.3.1 | Step 1 | 信息脉冲间隔 | `Transponder Measurements Screen` → `Pulse Position` |
+| 2.4.2.3.1 | Step 2 | 应答脉冲宽度 | `Transponder Measurements Screen` → `Pulse Width` |
+| 2.4.2.3.1 | Step 2 | 应答脉冲上升时间 | `Transponder Measurements Screen` → `Rise time` |
+| 2.4.2.3.1 | Step 2 | 应答脉冲下降时间 | `Transponder Measurements Screen` → `Fall Time` |
+| 2.4.2.3.1 | Step 2 | 应答脉冲幅度变化量 | `Transponder Measurements Screen` → `Pulse Power` |
+| 2.4.2.3.1 | Step 3 | SPI 脉冲相对末框架脉冲间隔 | `Transponder Measurements Screen` → `Pulse Position` |
+| 2.4.2.3.1 | Step 3 | SPI 持续发送时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.4.2.3.1 | Step 3 | SPI 脉冲宽度 | `Transponder Measurements Screen` → `Pulse Width` |
+| 2.4.2.3.1 | Step 3 | SPI 脉冲有无 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.3.2 | Step 1 | 平均应答延迟 | `Reply Info.` → `Reply Delay` |
+| 2.4.2.3.2 | Step 2 | 平均应答延迟 | `Reply Info.` → `Reply Delay` |
+| 2.4.2.3.2 | Step 2 | 应答延迟抖动 | `Reply Info.` → `Reply Jitter` |
+| 2.4.2.3.2 | Step 3 | 平均应答延迟 | `Reply Info.` → `Reply Delay` |
+| 2.4.2.3.2 | Step 3 | 模式间应答延迟变化量 | `Reply Info.` → `Reply Delay` |
+| 2.4.2.3.3 | Step 1 | 前导脉冲宽度 | `Transponder Measurements Screen` → `Pulse Width` |
+| 2.4.2.3.3 | Step 1 | 前导脉冲间隔 | `Transponder Measurements Screen` → `Pulse Position` |
+| 2.4.2.3.3 | Step 2 | 短数据脉冲宽度 | `Transponder Measurements Screen` → `Pulse Width` |
+| 2.4.2.3.3 | Step 2 | 长数据脉冲宽度 | `Transponder Measurements Screen` → `Pulse Width` |
+| 2.4.2.3.3 | Step 2 | 数据脉冲组起始间隔 | `Transponder Measurements Screen` → `Pulse Position` |
+| 2.4.2.3.3 | Step 3 | 应答脉冲间最大功率差 | `Transponder Measurements Screen` → `Pulse Power` |
+| 2.4.2.3.3 | Step 4 | 应答脉冲上升时间 | `Transponder Measurements Screen` → `Rise time` |
+| 2.4.2.3.3 | Step 5 | 应答脉冲下降时间 | `Transponder Measurements Screen` → `Fall Time` |
+| 2.4.2.3.3 | Step 6 | 应答脉冲位置偏差 | `Transponder Measurements Screen` → `Pulse Position` |
+| 2.4.2.3.3 | Step 7 | 应答延迟 | RGS 无对应项（示波器） |
+| 2.4.2.3.3 | Step 7 | 应答延迟抖动（99.9 百分位峰值） | RGS 无对应项（示波器） |
+| 2.4.2.3.3 | Step 8 | 应答延迟 | RGS 无对应项（示波器） |
+| 2.4.2.3.3 | Step 8 | 应答延迟抖动（99.9 百分位峰值） | RGS 无对应项（示波器） |
+| 2.4.2.3.4 | - | 应答频谱相对响应 | RGS 无对应项（频谱分析仪） |
+| 2.4.2.4 | Step 1 | 应答比 | `Reply Information` → `% Reply (ATCRBS)` |
+| 2.4.2.4 | Step 2 | 应答比 | `Reply Information` → `% Reply (ATCRBS)` |
+| 2.4.2.4 | Step 3 | 应答比 | `Reply Information` → `% Reply (ATCRBS)` |
+| 2.4.2.4 | Step 4 | 应答比 | `Reply Information` → `% Reply (Mode S)` |
+| 2.4.2.4 | Step 5 | 应答比 | `Reply Information` → `% Reply (ATCRBS)` |
+| 2.4.2.4 | Step 5 | 抑制持续时间 | `P1 to P1 Spacing`、`Pulse Spacing P1-P2` |
+| 2.4.2.4 | Step 6 | 应答比 | `Reply Information` → `% Reply (ATCRBS)` |
+| 2.4.2.4 | Step 6 | 抑制持续时间 | `Transponder Measurements Screen` → `Pulse Position` |
+| 2.4.2.4 | Step 7 | 应答比 | `Reply Information` → `% Reply (ATCRBS)` |
+| 2.4.2.4 | Step 8 | 应答比 | `Reply Information` → `% Reply (ATCRBS)` |
+| 2.4.2.4 | Step 9 | 应答比 | `Reply Information` → `% Reply (ATCRBS)` |
+| 2.4.2.4 | Step 9 | 最小应答比 | `Reply Information` → `% Reply (ATCRBS)` |
+| 2.4.2.5 | Step 1 | ATCRBS 应答比 | `Reply Information` → `% Reply (ATCRBS)` |
+| 2.4.2.5 | Step 1 | Mode S 应答比 | `Reply Information` → `% Reply (Mode S)` |
+| 2.4.2.5 | Step 1 | 应答切换时的 P4 相对 P3 电平 | `Pulse Level (Power Dev) P3`、`Pulse Level (Power Dev) P4` |
+| 2.4.2.5 | Step 2 | ATCRBS 应答有无 | `Reply Information` → `% Reply (ATCRBS)` |
+| 2.4.2.5 | Step 2 | 应答切换时的 P4 相对 P3 电平 | `Pulse Level (Power Dev) P3`、`Pulse Level (Power Dev) P4` |
+| 2.4.2.5 | Step 3 | 应答比 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.5 | Step 3 | 应答有无 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.5 | Step 4 | 应答比 | `Reply Information` → `% Reply (Mode S)` |
+| 2.4.2.5 | Step 5 | 应答比 | `Reply Information` → `% Reply (ATCRBS)` |
+| 2.4.2.5 | Step 6 | 应答比 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.5 | Step 7 | 应答比 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.5 | Step 8 | 应答有无 | `Reply Information` → `% Reply (Mode S)` |
+| 2.4.2.5 | Step 8 | 接收应答的 P2 至同步相位反转间距范围 | `Pulse Spacing P1-P2`、`Pulse Spacing P1-SPR` |
+| 2.4.2.5 | Step 9 | 应答有无 | `Reply Information` → `% Reply (Mode S)` |
+| 2.4.2.5 | Step 9 | 接收应答的 P6 至同步相位反转间距范围 | `Pulse Spacing P1-P6`、`Pulse Spacing P1-SPR` |
+| 2.4.2.5 | Step 10 | 应答模式 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.6 | Step 1 | 应答比 | `Reply Information` → `% Reply (ATCRBS)` |
+| 2.4.2.6 | Step 1 | 恢复门限电平 | `Power` |
+| 2.4.2.6 | Step 2 | 应答比 | `Reply Information` → `% Reply (ATCRBS)` |
+| 2.4.2.6 | Step 2 | 恢复延迟 | `Transponder Measurements Screen` → `Pulse Position` |
+| 2.4.2.6 | Step 3 | 应答比 | 跳过 |
+| 2.4.2.6 | Step 3 | 恢复门限电平 | 跳过 |
+| 2.4.2.6 | Step 4 | 应答比 | `Reply Information` → `% Reply (Mode S)` |
+| 2.4.2.6 | Step 4 | 恢复门限电平 | `Power` |
+| 2.4.2.6 | Step 5 | 应答比 | `Reply Information` → `% Reply (ATCRBS)` |
+| 2.4.2.6 | Step 5 | 恢复门限电平 | `Power` |
+| 2.4.2.6 | Step 6 | 应答比 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.6 | Step 6 | 死区时间 | `Transponder Measurements Screen` → `Pulse Position`、`Pulse Width` |
+| 2.4.2.6 | Step 7 | - | - |
+| 2.4.2.6 | Step 7A | 应答比 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.6 | Step 7A | 恢复延迟 | `Transponder Measurements Screen` → `Pulse Position` |
+| 2.4.2.6 | Step 7A | 非期望应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.4.2.6 | Step 7A | ATCRBS Mode A 代码 | `Reply Info.` → `Mode A Code` |
+| 2.4.2.6 | Step 7A | 高度/Mode C 信息 | `Reply Info.` → `Altitude (ft)` |
+| 2.4.2.6 | Step 7B | 应答比 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.6 | Step 7B | 恢复延迟 | `Transponder Measurements Screen` → `Pulse Position` |
+| 2.4.2.6 | Step 7B | 从询问应答有无 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.6 | Step 7B | 开始应答时的从询问延迟 | `Transponder Measurements Screen` → `Pulse Position` |
+| 2.4.2.6 | Step 7B | 非期望应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.4.2.6 | Step 7B | ATCRBS Mode A 代码 | `Reply Info.` → `Mode A Code` |
+| 2.4.2.6 | Step 7B | 高度/Mode C 信息 | `Reply Info.` → `Altitude (ft)` |
+| 2.4.2.6 | Step 7C | 应答比 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.6 | Step 7C | 恢复延迟 | `Transponder Measurements Screen` → `Pulse Position` |
+| 2.4.2.6 | Step 7C | 从询问应答有无 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.6 | Step 7C | 开始应答时的从询问延迟 | `Transponder Measurements Screen` → `Pulse Position` |
+| 2.4.2.6 | Step 7C | 非期望应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.4.2.6 | Step 7C | ATCRBS Mode A 代码 | `Reply Info.` → `Mode A Code` |
+| 2.4.2.6 | Step 7C | 高度/Mode C 信息 | `Reply Info.` → `Altitude (ft)` |
+| 2.4.2.6 | Step 7D | 应答比 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.6 | Step 7D | 恢复延迟 | `Transponder Measurements Screen` → `Pulse Position` |
+| 2.4.2.6 | Step 7D | 从询问应答有无 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.6 | Step 7D | 开始应答时的从询问延迟 | `Transponder Measurements Screen` → `Pulse Position` |
+| 2.4.2.6 | Step 7D | 非期望应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.4.2.6 | Step 7D | ATCRBS Mode A 代码 | `Reply Info.` → `Mode A Code` |
+| 2.4.2.6 | Step 7D | 高度/Mode C 信息 | `Reply Info.` → `Altitude (ft)` |
+| 2.4.2.6 | Step 7E | 应答比 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.6 | Step 7E | 恢复延迟 | `Transponder Measurements Screen` → `Pulse Position` |
+| 2.4.2.6 | Step 7E | 从询问应答有无 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.6 | Step 7E | 开始应答时的从询问延迟 | `Transponder Measurements Screen` → `Pulse Position` |
+| 2.4.2.6 | Step 7E | 非期望应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.4.2.6 | Step 7E | ATCRBS Mode A 代码 | `Reply Info.` → `Mode A Code` |
+| 2.4.2.6 | Step 7E | 高度/Mode C 信息 | `Reply Info.` → `Altitude (ft)` |
+| 2.4.2.6 | Step 7F | 从询问应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.4.2.6 | Step 7F | 非期望应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.4.2.6 | Step 7F | ATCRBS Mode A 代码 | `Reply Info.` → `Mode A Code` |
+| 2.4.2.6 | Step 7F | 高度/Mode C 信息 | `Reply Info.` → `Altitude (ft)` |
+| 2.4.2.6 | Step 7G | 从询问应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.4.2.6 | Step 7G | 非期望应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.4.2.6 | Step 7G | ATCRBS Mode A 代码 | `Reply Info.` → `Mode A Code` |
+| 2.4.2.6 | Step 7G | 高度/Mode C 信息 | `Reply Info.` → `Altitude (ft)` |
+| 2.4.2.6 | Step 7H | 应答比 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.6 | Step 7H | 恢复延迟 | `Transponder Measurements Screen` → `Pulse Position` |
+| 2.4.2.6 | Step 7H | 从询问应答有无 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.6 | Step 7H | 开始应答时的从询问延迟 | `Transponder Measurements Screen` → `Pulse Position` |
+| 2.4.2.6 | Step 7H | 非期望应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.4.2.6 | Step 7H | ATCRBS Mode A 代码 | `Reply Info.` → `Mode A Code` |
+| 2.4.2.6 | Step 7H | 高度/Mode C 信息 | `Reply Info.` → `Altitude (ft)` |
+| 2.4.2.6 | Step 7I | 应答比 | `Reply Information` → `% Reply (Mode S)` |
+| 2.4.2.6 | Step 7I | 恢复延迟 | `Transponder Measurements Screen` → `Pulse Position` |
+| 2.4.2.7 | Step 1 | 应答比 | `Reply Information` → `% Reply (Mode S)` |
+| 2.4.2.7 | Step 2 | 应答比 | `Reply Information` → `% Reply (Mode S)` |
+| 2.4.2.7 | Step 3 | 应答比 | `Reply Information` → `% Reply (Mode S)` |
+| 2.4.2.7 | Step 3 | 平均应答比 | `Reply Information` → `% Reply (Mode S)` |
+| 2.4.2.7 | Step 4 | 应答比 | `Reply Information` → `% Reply (Mode S)` |
+| 2.4.2.7 | Step 5 | 应答有无 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.7 | Step 6 | ATCRBS 应答有无 | `Reply Information` → `% Reply (ATCRBS)` |
+| 2.4.2.7 | Step 7 | Mode S 应答有无 | `Reply Information` → `% Reply (Mode S)` |
+| 2.4.2.7 | Step 8 | 应答有无 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.7 | Step 9 | 应答比 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.7 | Step 10 | 应答比 | `Reply Information` → `% Reply (ATCRBS)` |
+| 2.4.2.8 | Step 1 | ATCRBS 应答计数 | RGS 无对应项（示波器） |
+| 2.4.2.8 | Step 1 | Mode S 应答计数 | RGS 无对应项（示波器） |
+| 2.4.2.8 | Step 1 | 平均 ATCRBS 随机触发率 | RGS 无对应项（示波器） |
+| 2.4.2.8 | Step 1 | 非期望 Mode S 应答率 | RGS 无对应项（示波器） |
+| 2.4.2.8 | Step 2 | ATCRBS 应答计数 | RGS 无对应项（示波器） |
+| 2.4.2.8 | Step 2 | Mode S 应答计数 | RGS 无对应项（示波器） |
+| 2.4.2.8 | Step 2 | 平均 ATCRBS 随机触发率 | RGS 无对应项（示波器） |
+| 2.4.2.8 | Step 2 | 非期望 Mode S 应答率 | RGS 无对应项（示波器） |
+| 2.4.2.9 | Step 1 | 自检应答率 | `Transponder Receiver Screen` → `Type`、`Rcvd Time` |
+| 2.4.2.9 | Step 2 | 触发有无 | RGS 无对应项（示波器） |
+| 2.4.2.9 | Step 2 | 自检询问信号电平 | `Power` |
+| 2.4.2.10 | - | 应答比 | `Reply Information` → `% Reply (ATCRBS)` |
+| 2.4.2.10 | - | 抑制结束至询问的最小延迟 | RGS 无对应项（示波器） |
+| 2.4.2.11 | Step 1 | 应答比 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.11 | Step 1 | 应答信道 | `Transponder Receiver Screen` → `Antenna` |
+| 2.4.2.11 | Step 1 | 应答功率 | `Transponder Measurements Screen` → `Pulse Power` |
+| 2.4.2.11 | Step 1 | 应答延迟 | `Reply Info.` → `Reply Delay` |
+| 2.4.2.11 | Step 1 | 通道间平均应答延迟差 | `Reply Info.` → `Reply Delay` |
+| 2.4.2.11 | Step 2 | 应答信道 | `Transponder Receiver Screen` → `Antenna` |
+| 2.4.2.11 | Step 2 | 各信道应答比 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.11 | Step 3 | 应答信道 | `Transponder Receiver Screen` → `Antenna` |
+| 2.4.2.11 | Step 3 | 各信道应答比 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.11 | Step 4 | 自发广播发送天线 | `Transponder Receiver Screen` → `Antenna` |
+| 2.4.2.11 | Step 4 | 自发广播发送速率 | `Receiver Summary` → `Rate Top`、`Rate Bottom`、`Rate Combined` |
+| 2.4.2.12.1 | Step 1 | AA 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.1 | Step 2 | 应答 AP 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.1 | Step 2 | 应答有无 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.12.1 | Step 3 | RI 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.1 | Step 4 | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.1 | Step 4 | 应答响应时间 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.4.2.12.1 | Step 4 | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.1 | Step 4 | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.1 | Step 5 | 错误状态指示 | UUT 侧 |
+| 2.4.2.12.1 | Step 5 | 诊断错误消息 | UUT 侧 |
+| 2.4.2.12.1 | Step 5 | 应答有无 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
+| 2.4.2.12.1 | Step 5 | 应答机使用的航空器地址 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.2 | Step 1 | 高度位位置 | `Transponder Measurements Screen` → `Pulse Position` |
+| 2.4.2.12.2 | Step 1 | 框架脉冲有无 | `Transponder Measurements Screen` → `Pulse` |
+| 2.4.2.12.2 | Step 1 | 信息脉冲有无 | `Transponder Measurements Screen` → `Pulse` |
+| 2.4.2.12.2 | Step 2 | 识别位位置 | `Transponder Measurements Screen` → `Pulse Position` |
+| 2.4.2.12.2 | Step 3 | AC 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.2 | Step 3 | 报告气压高度 | `Reply Info.` → `Altitude (ft)`；`Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.2 | Step 4 | ID 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.2 | Step 5 | VS 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.2 | Step 5 | FS 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.2 | Step 6 | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.2 | Step 6 | 应答响应时间 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.4.2.12.2 | Step 6 | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.2 | Step 6 | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.3 | Step 1 | 上行接口数据 | UUT 侧 |
+| 2.4.2.12.3 | Step 1 | 广播询问标识 | UUT 侧 |
+| 2.4.2.12.3 | Step 2 | 上行接口数据 | UUT 侧 |
+| 2.4.2.12.3 | Step 2 | 上行数据出现相对应答开始的时间 | `Transponder Receiver Screen` → `Rcvd Time`；UUT 侧 |
+| 2.4.2.12.3 | Step 3 | 上行接口数据 | UUT 侧 |
+| 2.4.2.12.3 | Step 4 | 询问接受有无 | UUT 侧 |
+| 2.4.2.12.3 | Step 4 | 上行接口数据 | UUT 侧 |
+| 2.4.2.12.3 | Step 5 | 下行应答数据 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.3 | Step 5 | 协议字段值 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.3 | Step 6 | 下行应答数据 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.3 | Step 6 | 下行数据插入相对应答发送的时间 | `Transponder Receiver Screen` → `Rcvd Time`；`UUT 侧` |
+| 2.4.2.12.3 | Step 7 | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.3 | Step 8 | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.4 | Step 1 | 上行 ELM 接口数据 | UUT 侧 |
+| 2.4.2.12.4 | Step 1 | 上行 ELM 数据出现延迟 | `Transponder Receiver Screen` → `Rcvd Time`；UUT 侧 |
+| 2.4.2.12.4 | Step 1 | 接口询问机识别码 | UUT 侧 |
+| 2.4.2.12.4 | Step 2 | 上行 ELM 接口数据 | UUT 侧 |
+| 2.4.2.12.4 | Step 2 | 上行 ELM 数据出现延迟 | `Transponder Receiver Screen` → `Rcvd Time`；UUT 侧 |
+| 2.4.2.12.4 | Step 2 | 接口询问机识别码 | UUT 侧 |
+| 2.4.2.12.4 | Step 3 | 下行 ELM 段内容 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.4 | Step 3 | 下行 ELM 段发送间隔 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.4.2.12.6 | Step 1 | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.6 | Step 2 | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.6 | Step 3 | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.6 | Step 3 | UM 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.6 | Step 3 | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.6 | Step 4 | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.6 | Step 4 | 被取消消息有无 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.7 | Step 1 | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.7 | Step 2 | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.13 | a | - | - |
+| 2.4.2.13 | b | 捕获自发广播平均发送间隔 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.4.2.13 | b | 捕获自发广播发送天线 | `Transponder Receiver Screen` → `Antenna` |
+| 2.4.2.13 | b | 捕获自发广播消息内容 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.13 | c | - | - |
+| 2.4.2.13 | d | 捕获自发广播平均发送间隔 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.4.2.13 | d | 捕获自发广播发送天线 | `Transponder Receiver Screen` → `Antenna` |
+| 2.4.2.13 | d | 捕获自发广播消息内容 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.14 | Step 1 | 空中位置消息平均发送间隔 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.4.2.14 | Step 1 | 空中位置消息发送天线 | `Transponder Receiver Screen` → `Antenna` |
+| 2.4.2.14 | Step 1 | ME 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.14 | Step 2 | 空中速度消息平均发送间隔 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.4.2.14 | Step 2 | 空中速度消息发送天线 | `Transponder Receiver Screen` → `Antenna` |
+| 2.4.2.14 | Step 2 | ME 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.14 | Step 3 | 航空器识别消息平均发送间隔 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.4.2.14 | Step 3 | 航空器识别消息发送天线 | `Transponder Receiver Screen` → `Antenna` |
+| 2.4.2.14 | Step 3 | ME 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.14 | Step 4 | 地面位置消息平均发送间隔 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.4.2.14 | Step 4 | 地面位置消息发送天线 | `Transponder Receiver Screen` → `Antenna` |
+| 2.4.2.14 | Step 4 | ME 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.1.1 | - | PI 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.1.1 | - | 询问 AP 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.1.1 | - | P6 脉冲包络 | RGS 无对应项（示波器） |
+| 2.5.4.1.1 | - | 应答 AP 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.1.2 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.1.2 | a | - | - |
+| 2.5.4.1.2 | b | - | - |
+| 2.5.4.1.2 | c | - | - |
+| 2.5.4.1.2 | d | - | - |
+| 2.5.4.1.2 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.1.2 | e | 应答 AP 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.1.2 | f | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.1.2 | f | 应答 AP 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.1.2 | g | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.1.2 | g | DP 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.1.2 | h | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.1.2 | h | DP 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.1.2 | i | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.1.2 | i | DP 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.1.2 | j | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.1.2 | j | DP 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.2 | - | 应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.2 | - | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.2 | - | 应答内容 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.3 | a | 应答 CA 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.3 | a | 捕获自发广播 CA 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.3 | b | 应答 CA 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.3 | b | 捕获自发广播 CA 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.3 | b | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.3 | c | 应答 CA 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.3 | c | 捕获自发广播 CA 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.4.1 | - | 非选择性锁定状态 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.4.1 | - | 非选择性锁定持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.4.1 | - | 锁定终止状态 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.4.2 | a | 非选择性锁定状态 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.4.2 | a | 应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.4.2 | b | 非选择性锁定状态 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.4.2 | b | 应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.4.2 | c | 非选择性锁定状态 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.4.2 | c | 应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.4.2 | d | 选择性锁定状态 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.4.2 | d | 应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.4.2 | e | 选择性锁定状态 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.4.2 | e | 应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.5 | - | 选择性锁定状态 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.5 | - | 非选择性锁定状态 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.5 | - | 锁定定时器重启状态 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.6.1 | - | - | - |
+| 2.5.4.6.1 | Step 1 | 捕获自发广播发送间隔 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.5.4.6.1 | Step 1 | 捕获自发广播发送间隔分布 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.5.4.6.1 | Step 1 | 各时间区间捕获自发广播接收计数 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.5.4.6.1 | Step 1 | 捕获自发广播时间量化 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.5.4.6.1 | Step 2 | CA 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.6.1 | Step 2 | AA 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.6.1 | Step 2 | PI 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.6.1 | Step 2 | 捕获自发广播发送天线 | `Transponder Receiver Screen` → `Antenna` |
+| 2.5.4.6.1 | Step 2 | 捕获自发广播发送速率 | `Receiver Summary` → `Rate Top`、`Rate Bottom`、`Rate Combined` |
+| 2.5.4.6.2.1 | a | 扩展自发广播消息速率 | `Receiver Summary` → `Rate Top`、`Rate Bottom`、`Rate Combined` |
+| 2.5.4.6.2.1 | a | 扩展自发广播超时状态 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.6.2.1 | a | 扩展自发广播终止状态 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.6.2.1 | b | 扩展自发广播消息速率 | `Receiver Summary` → `Rate Top`、`Rate Bottom`、`Rate Combined` |
+| 2.5.4.6.2.1 | b | 扩展自发广播超时状态 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.6.2.1 | b | 扩展自发广播终止状态 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.6.2.1 | c | CA 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.6.2.1 | c | AA 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.6.2.1 | c | PI 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.6.2.1 | d | 扩展自发广播发送天线 | `Transponder Receiver Screen` → `Antenna` |
+| 2.5.4.6.2.1 | d | 扩展自发广播消息速率 | `Receiver Summary` → `Rate Top`、`Rate Bottom`、`Rate Combined` |
+| 2.5.4.6.2.2 | - | CA 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.6.2.2 | - | AA 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.6.2.2 | - | PI 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.6.2.2 | Step 1 | 捕获自发广播发送有无 | `Transponder Receiver Screen` → `Type`、`Name`、`Rcvd Data` |
+| 2.5.4.6.2.2 | Step 1 | 扩展自发广播发送有无 | `Transponder Receiver Screen` → `Type`、`Name`、`Rcvd Data` |
+| 2.5.4.6.2.2 | Step 1 | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.6.2.2 | Step 2 | 扩展自发广播发送有无 | `Transponder Receiver Screen` → `Type`、`Name`、`Rcvd Data` |
+| 2.5.4.6.2.2 | Step 2 | ME 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.6.2.2 | Step 2 | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.6.2.2 | Step 2 | 捕获自发广播发送有无 | `Transponder Receiver Screen` → `Type`、`Name`、`Rcvd Data` |
+| 2.5.4.6.2.2 | Step 3 | 扩展自发广播发送有无 | `Transponder Receiver Screen` → `Type`、`Name`、`Rcvd Data` |
+| 2.5.4.6.2.2 | Step 3 | 扩展自发广播发送速率 | `Receiver Summary` → `Rate Top`、`Rate Bottom`、`Rate Combined` |
+| 2.5.4.6.2.2 | Step 3 | 扩展自发广播发送间隔 | `Transponder Receiver Screen` → `Name`、`Rcvd Time` |
+| 2.5.4.6.2.2 | Step 3 | 扩展自发广播发送天线 | `Transponder Receiver Screen` → `Antenna` |
+| 2.5.4.6.2.2 | Step 3 | ME 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.6.2.2 | Step 3 | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.6.2.2 | Step 3 | 捕获自发广播发送有无 | `Transponder Receiver Screen` → `Type`、`Name`、`Rcvd Data` |
+| 2.5.4.6.2.2 | Step 3 | 捕获自发广播发送速率 | `Receiver Summary` → `Rate Top`、`Rate Bottom`、`Rate Combined` |
+| 2.5.4.6.2.2 | Step 3 | 捕获自发广播发送天线 | `Transponder Receiver Screen` → `Antenna` |
+| 2.5.4.6.2.2 | Step 11 | 扩展自发广播发送速率 | `Receiver Summary` → `Rate Top`、`Rate Bottom`、`Rate Combined` |
+| 2.5.4.6.2.2 | Step 11 | 扩展自发广播发送间隔 | `Transponder Receiver Screen` → `Name`、`Rcvd Time` |
+| 2.5.4.6.2.2 | Step 11 | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.6.3 | Step 1 | CA 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.6.3 | Step 1 | 捕获自发广播发送天线 | `Transponder Receiver Screen` → `Antenna` |
+| 2.5.4.6.3 | Step 1 | 地面位置自发广播发送有无 | `Transponder Receiver Screen` → `Type`、`Name`、`Rcvd Data` |
+| 2.5.4.6.3 | Step 1 | 地面位置自发广播发送速率 | `Receiver Summary` → `Rate Top`、`Rate Bottom`、`Rate Combined` |
+| 2.5.4.6.3 | Step 1 | 航空器识别自发广播发送有无 | `Transponder Receiver Screen` → `Type`、`Name`、`Rcvd Data` |
+| 2.5.4.6.3 | Step 1 | 航空器识别自发广播发送速率 | `Receiver Summary` → `Rate Top`、`Rate Bottom`、`Rate Combined` |
+| 2.5.4.6.3 | Step 1 | 航空器状态自发广播发送有无 | `Transponder Receiver Screen` → `Type`、`Name`、`Rcvd Data` |
+| 2.5.4.6.3 | Step 1 | 航空器状态自发广播发送速率 | `Receiver Summary` → `Rate Top`、`Rate Bottom`、`Rate Combined` |
+| 2.5.4.6.3 | Step 1 | 地面航空器运行状态自发广播发送有无 | `Transponder Receiver Screen` → `Type`、`Name`、`Rcvd Data` |
+| 2.5.4.6.3 | Step 1 | 地面航空器运行状态自发广播发送速率 | `Receiver Summary` → `Rate Top`、`Rate Bottom`、`Rate Combined` |
+| 2.5.4.6.3 | Step 1 | 空中位置自发广播发送有无 | `Transponder Receiver Screen` → `Type`、`Name`、`Rcvd Data` |
+| 2.5.4.6.3 | Step 1 | 空中位置自发广播发送速率 | `Receiver Summary` → `Rate Top`、`Rate Bottom`、`Rate Combined` |
+| 2.5.4.6.3 | Step 1 | 空中速度自发广播发送有无 | `Transponder Receiver Screen` → `Type`、`Name`、`Rcvd Data` |
+| 2.5.4.6.3 | Step 1 | 空中速度自发广播发送速率 | `Receiver Summary` → `Rate Top`、`Rate Bottom`、`Rate Combined` |
+| 2.5.4.6.3 | Step 1 | 目标状态与状态自发广播发送有无 | `Transponder Receiver Screen` → `Type`、`Name`、`Rcvd Data` |
+| 2.5.4.6.3 | Step 1 | 空中航空器运行状态自发广播发送有无 | `Transponder Receiver Screen` → `Type`、`Name`、`Rcvd Data` |
+| 2.5.4.6.3 | Step 1 | 空中航空器运行状态自发广播发送速率 | `Receiver Summary` → `Rate Top`、`Rate Bottom`、`Rate Combined` |
+| 2.5.4.6.3 | Step 1 | 扩展自发广播发送天线 | `Transponder Receiver Screen` → `Antenna` |
+| 2.5.4.6.3 | Step 1 | 应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.6.3 | Step 1 | FS 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.6.3 | Step 1 | 地面自发广播控制持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.6.3 | Step 1 | 询问抑制持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.6.3 | Step 2 | 捕获自发广播发送速率 | `Receiver Summary` → `Rate Top`、`Rate Bottom`、`Rate Combined` |
+| 2.5.4.6.3 | Step 2 | 地面位置自发广播发送有无 | `Transponder Receiver Screen` → `Type`、`Name`、`Rcvd Data` |
+| 2.5.4.6.3 | Step 2 | 地面位置自发广播发送速率 | `Receiver Summary` → `Rate Top`、`Rate Bottom`、`Rate Combined` |
+| 2.5.4.6.3 | Step 2 | 航空器识别自发广播发送速率 | `Receiver Summary` → `Rate Top`、`Rate Bottom`、`Rate Combined` |
+| 2.5.4.6.3 | Step 2 | 航空器状态自发广播发送速率 | `Receiver Summary` → `Rate Top`、`Rate Bottom`、`Rate Combined` |
+| 2.5.4.6.3 | Step 2 | 地面航空器运行状态自发广播发送有无 | `Transponder Receiver Screen` → `Type`、`Name`、`Rcvd Data` |
+| 2.5.4.6.3 | Step 2 | 地面航空器运行状态自发广播发送速率 | `Receiver Summary` → `Rate Top`、`Rate Bottom`、`Rate Combined` |
+| 2.5.4.6.3 | Step 2 | 空中位置自发广播发送有无 | `Transponder Receiver Screen` → `Type`、`Name`、`Rcvd Data` |
+| 2.5.4.6.3 | Step 2 | 空中位置自发广播发送速率 | `Receiver Summary` → `Rate Top`、`Rate Bottom`、`Rate Combined` |
+| 2.5.4.6.3 | Step 2 | 空中速度自发广播发送有无 | `Transponder Receiver Screen` → `Type`、`Name`、`Rcvd Data` |
+| 2.5.4.6.3 | Step 2 | 空中速度自发广播发送速率 | `Receiver Summary` → `Rate Top`、`Rate Bottom`、`Rate Combined` |
+| 2.5.4.6.3 | Step 2 | 空中航空器运行状态自发广播发送速率 | `Receiver Summary` → `Rate Top`、`Rate Bottom`、`Rate Combined` |
+| 2.5.4.6.3 | Step 2 | 应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.6.3 | Step 2 | 地面自发广播控制持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.6.3 | Step 2 | 询问抑制持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.6.3 | Step 3 | 扩展自发广播发送天线 | `Transponder Receiver Screen` → `Antenna` |
+| 2.5.4.6.3 | Step 3 | 捕获自发广播发送天线 | `Transponder Receiver Screen` → `Antenna` |
+| 2.5.4.6.3 | Step 3 | 捕获自发广播发送有无 | `Transponder Receiver Screen` → `Type`、`Name`、`Rcvd Data` |
+| 2.5.4.6.3 | Step 3 | 天线控制持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.7 | - | FS 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.7 | - | VS 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.7 | - | Tc 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.7 | - | TI 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.7 | - | 临时告警状态 | `Transponder Receiver Screen` → `Rcvd Data`、`Name` |
+| 2.5.4.7 | - | 临时告警持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.7 | - | 地面寄存器状态 | UUT 侧 |
+| 2.5.4.7 | - | ME 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.7 | - | 永久告警状态 | `Transponder Receiver Screen` → `Rcvd Data`、`Name` |
+| 2.5.4.8 | - | PI 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.8 | - | PI 解码的 II 码 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.8 | - | PI 解码的 SI 码 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.9 | - | 询问接受有无 | UUT 侧 |
+| 2.5.4.9 | - | AA 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.9 | - | 应答 AP 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.9 | - | 诊断错误消息 | UUT 侧 |
+| 2.5.4.10 | Step 1 | 框架脉冲有无 | `Transponder Measurements Screen` → `Pulse` |
+| 2.5.4.10 | Step 1 | 信息脉冲有无 | `Transponder Measurements Screen` → `Pulse` |
+| 2.5.4.10 | Step 1 | AC 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.10 | Step 1 | ME 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.10 | Step 2 | 报告气压高度 | `Reply Info.` → `Altitude (ft)`；`Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.10 | Step 2 | AC 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.10 | Step 2 | 高度源选择 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.10 | Step 2 | 气压高度报告量化增量 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.10 | Step 3 | 报告气压高度 | `Reply Info.` → `Altitude (ft)`；`Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.10 | Step 3 | AC 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.10 | Step 3 | 高度源选择 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.10 | Step 3 | 气压高度报告量化增量 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.11 | - | ATCRBS Mode A 代码 | `Reply Info.` → `Mode A Code` |
+| 2.5.4.11 | - | ID 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.12 | - | RI 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.13 | a | 应答计数 | `Transponder Receiver Screen` → `Type`、`Rcvd Time` |
+| 2.5.4.13 | b | 应答计数 | `Transponder Receiver Screen` → `Type`、`Rcvd Time` |
+| 2.5.4.15 | - | 应答内容 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.15 | - | 上行接口数据 | UUT 侧 |
+| 2.5.4.15 | - | 上行接口输出顺序 | UUT 侧 |
+| 2.5.4.15 | - | 上行数据出现相对应答开始的时间 | `Transponder Receiver Screen` → `Rcvd Time`；UUT 侧 |
+| 2.5.4.15 | - | 接口输出询问数量 | UUT 侧 |
+| 2.5.4.16 | - | 上行接口数据输出有无 | UUT 侧 |
+| 2.5.4.17 | - | 应答插入位 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.17 | - | MV 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.18 | - | Comm-B 协议状态 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.18 | - | Comm-B 预留状态 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.18 | - | 预留 IIS | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.18 | - | UM 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.18 | - | Comm-B 消息发送有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.18 | - | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.18 | - | B 定时器关闭状态 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.18 | - | B 定时器重启状态 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.18a | - | Comm-B 协议状态 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.18a | - | Comm-B 消息内容 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.18a | - | Comm-B 消息可用性指示 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.18a | - | UM 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.18a | - | 预留 IIS | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.18a | - | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.18a | - | B 定时器关闭状态 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.18a | - | B 定时器重启状态 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.19 | a | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.19 | a | 应答响应时间 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.5.4.19 | a | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.19 | a | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.19 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.19 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.19 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.19 | d | 应答响应时间 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.5.4.19 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.19 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.19 | e | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.19 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.19 | f | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.20 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.20 | - | Comm-B 广播请求有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.21 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.21 | - | Comm-B 预留状态 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.21 | - | 定向 Comm-B 消息排队状态 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.21 | - | 定向 Comm-B 消息可用性 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.21a | - | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.21a | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.21a | - | Comm-B 广播消息可用时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.21a | - | Comm-B 广播消息可用性 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.21a | - | 独立中断消息数量 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.21a | - | 后续广播消息通告时机 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.22 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.22 | - | Comm-B 消息送达顺序 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.22 | - | Comm-B 协议状态 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.22 | - | 应答率 | `Transponder Receiver Screen` → `Type`、`Rcvd Time` |
+| 2.5.4.23 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.23 | - | B 位插入接受有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.23 | - | IIS 插入接受有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.23 | - | IDS 插入接受有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.24 | - | Comm-C 协议状态 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.24 | - | UM 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.24 | - | TAS 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.24 | - | C 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.24 | - | C 定时器关闭状态 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.24 | - | 各 II 上报分段数据 | UUT 侧 |
+| 2.5.4.25 | - | 上行 ELM 接口数据 | UUT 侧 |
+| 2.5.4.25 | - | 上行 ELM 接口输出分段数量 | UUT 侧 |
+| 2.5.4.25 | - | 上行 ELM 接口数据出现时间 | UUT 侧 |
+| 2.5.4.26 | - | Comm-D 取消状态 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.26 | - | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.26 | - | UM 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.26 | - | 下行 ELM 分段数量 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.26 | - | ND 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.26 | - | MD 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.26 | - | D 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.26 | - | D 定时器关闭状态 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.26 | - | Comm-D 协议状态 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.27 | - | Comm-D 预留状态 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.28 | - | ND 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.28 | - | MD 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.28 | - | 接口提供新 MD 数据速率 | UUT 侧 |
+| 2.5.4.30 | a | RI 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.30 | a | SL 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.30 | b | 接口 IIS 子字段 | UUT 侧 |
+| 2.5.4.30 | b | 接口 SLC 子字段 | UUT 侧 |
+| 2.5.4.30 | c | 接口 IIS 子字段 | UUT 侧 |
+| 2.5.4.30 | c | 接口 SLC 子字段 | UUT 侧 |
+| 2.5.4.30 | d | RI 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.30 | d | SL 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.31.2 | a | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.31.2 | b | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.31.2 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.31.2 | b | RA 报告保持时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.31.2 | c | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.31.2 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.31.2 | c | RA 报告保持时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.31.2 | d | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.31.2 | e | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.31.2 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.31.2 | e | RA 报告保持时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.32.3 | a | RI 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.32.3 | a | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.32.3 | b | RI 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.32.3 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.32.3 | c | RI 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.32.3 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.32.3 | d | RI 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.32.3 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.33 | a | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.33 | a | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.33 | a | RA 报告保持时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.33 | b | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.33 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.33 | b | RA 报告保持时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.33 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.33 | c | 数据链能力报告保持时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.5.4.34.2 | a | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.34.2 | a | MV 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.34.2 | a | 接口协调信息 | UUT 侧 |
+| 2.5.4.34.2 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.34.2 | b | MV 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.34.2 | b | 接口协调信息 | UUT 侧 |
+| 2.5.4.34.2 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.34.2 | c | MV 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.34.2 | c | 接口协调信息 | UUT 侧 |
+| 2.5.4.34.2 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.34.2 | d | MV 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.34.2 | d | 接口协调信息 | UUT 侧 |
+| 2.5.4.34.2 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.34.2 | e | MV 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.34.2 | e | 接口协调信息 | UUT 侧 |
+| 2.5.4.35 | a | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.35 | a | 协调应答消息 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.35 | a | 接口 MU 数据 | UUT 侧 |
+| 2.5.4.35 | b | 接口 MU 数据 | UUT 侧 |
+| 2.5.4.35 | c | 接口消息输出有无 | UUT 侧 |
+| 2.5.4.35 | d | 接口消息输出有无 | UUT 侧 |
+| 2.5.4.36 | a | 协调应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.36 | a | 协调应答消息 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.36 | a | 接口协调信息 | UUT 侧 |
+| 2.5.4.36 | b | 协调应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.36 | b | 接口消息输出有无 | UUT 侧 |
+| 2.5.4.36 | b | 应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.36 | c | 协调应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.36 | c | 接口消息输出有无 | UUT 侧 |
+| 2.5.4.36 | c | 应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.37 | a | 询问接受有无 | UUT 侧 |
+| 2.5.4.37 | a | 应答有效性 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.37 | a | 接口输出信息 | UUT 侧 |
+| 2.5.4.37 | a | 接口输出顺序 | UUT 侧 |
+| 2.5.4.37 | b | 应答率限制触发状态 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.37 | b | 接受询问数量 | `Transponder Receiver Screen` → `Type`、`Rcvd Time` |
+| 2.5.4.37 | b | 应答计数 | `Transponder Receiver Screen` → `Type`、`Rcvd Time` |
+| 2.5.4.37 | b | 应答有效性 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.37 | b | 接口输出信息 | UUT 侧 |
+| 2.5.4.37 | b | 接口输出顺序 | UUT 侧 |
+| 2.5.4.37 | c | 应答有效性 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
+| 2.5.4.37 | c | 接口输出信息 | UUT 侧 |
+| 2.5.4.37 | c | 接口输出顺序 | UUT 侧 |
+| 2.5.4.38 | a | TCAS 决断消息接口传输时间 | `Transponder Receiver Screen` → `Rcvd Time`；UUT 侧 |
+| 2.5.4.39 | a | CC 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.5.4.39 | b | MV 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.3.2 | - | - | - |
+| 2.6.3.2.1 | - | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.3.2.1 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.3.2.2 | - | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.3.2.2 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.3.2.3 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.3.2.4 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.3.2.5 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.3.2.6 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.4.2 | - | - | - |
+| 2.6.4.2.1 | - | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.4.2.1 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.5.2.1 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.5.3 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.5.4 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.5.5 | - | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.5.5 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.5.6 | - | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.5.6 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.1 | a | - | - |
+| 2.6.6.1 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.1 | b | 应答响应时间 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.6.6.1 | b | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.1 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.1 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.1 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.1 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.1 | d | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.1 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.1 | d | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.6.6.1 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.1 | e | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.1 | e | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.6.6.1 | f | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.1 | f | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.1 | g | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.1 | g | 应答响应时间 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.6.6.1 | g | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.1 | h | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.1 | h | 应答响应时间 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.6.6.1 | h | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.1 | i | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.1 | i | 应答响应时间 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.6.6.1 | i | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.2 | a | - | - |
+| 2.6.6.2 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.2 | b | 应答响应时间 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.6.6.2 | b | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.2 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.2 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.2 | c | 应答响应时间 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.6.6.2 | c | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.2 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.2 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.2 | d | 应答响应时间 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.6.6.2 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.2 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.2 | e | 应答响应时间 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.6.6.2 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.3 | a | - | - |
+| 2.6.6.3 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.3 | b | 应答响应时间 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.6.6.3 | b | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.3 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.3 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.3 | c | 应答响应时间 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.6.6.3 | c | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.3 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.3 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.3 | d | 应答响应时间 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.6.6.3 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.3 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.3 | e | 应答响应时间 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.6.6.3 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.4 | a | - | - |
+| 2.6.6.4 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.4 | b | 应答响应时间 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.6.6.4 | b | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.4 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.4 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.4 | c | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.4 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.4 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.4 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.4 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.4 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.5 | a | - | - |
+| 2.6.6.5 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.5 | b | 应答响应时间 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.6.6.5 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.5 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.5 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.6 | a | - | - |
+| 2.6.6.6 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.6 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.6 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.6 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.7 | a | - | - |
+| 2.6.6.7 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.7 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.7 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.7 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.7 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.7 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.8 | a | - | - |
+| 2.6.6.8 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.8 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.8 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.8 | c | 应答响应时间 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.6.6.8 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.8 | d | - | - |
+| 2.6.6.8 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.8 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.8 | f | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.6.6.8 | f | 应答响应时间 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.6.6.8 | f | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.1.2 | - | - | - |
+| 2.7.1.2.1 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.1.2.2 | - | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.1.2.2 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.1.2.3 | - | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.1.2.3 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.1.2.4 | - | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.1.2.4 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.1.2.5 | - | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.1.2.5 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.2.2 | - | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.2.2 | a | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.2.2 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.3.2.1 | - | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.3.2.1 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.3.2.7 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.4.1 | - | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.4.1 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.4.2 | - | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.4.2 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.4.3 | - | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.4.3 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.1 | a | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.1 | a | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.1 | b | - | - |
+| 2.7.5.1 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.1 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.2 | a | - | - |
+| 2.7.5.2 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.2 | b | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.2 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.2 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.2 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.2 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.2 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.2 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.2 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.2 | f | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.2 | f | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.2 | g | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.2 | g | 应答响应时间 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.7.5.2 | g | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.2 | g | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.2 | h | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.2 | h | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.2 | h | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.5.3 | a | - | - |
+| 2.7.5.3 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.3 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.3 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.3 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.3 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.3 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.3 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.3 | f | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.3 | f | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.4 | a | - | - |
+| 2.7.5.4 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.4 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.4 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.4 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.4 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.4 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.4 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.4 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.4 | f | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.4 | f | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.5 | a | - | - |
+| 2.7.5.5 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.5 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.5 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.5 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.5 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.5 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.5 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.5 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.5 | f | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.5 | f | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.6 | a | - | - |
+| 2.7.5.6 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.6 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.6 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.6 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.6 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.6 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.6 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.6 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.6 | f | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.6 | f | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.6 | g | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.6 | g | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.6 | g | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.6 | h | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.6 | h | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.6 | h | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.5.7 | a | - | - |
+| 2.7.5.7 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.7 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.7 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.7 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.7 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.7 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.7 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.7 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.7 | f | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.7 | f | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.7 | g | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.7 | g | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.7 | g | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.7 | h | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.7 | h | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.7 | h | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.5.8 | - | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.8 | - | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.8 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.8 | - | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.5.9 | a | - | - |
+| 2.7.5.9 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.9 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.9 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.9 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.9 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.9 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.9 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.9 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.9 | f | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.9 | f | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.9 | g | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.9 | g | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.9 | g | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.9 | h | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.9 | h | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.9 | h | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.5.10 | - | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.10 | - | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.10 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.10 | - | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.5.11 | a | - | - |
+| 2.7.5.11 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.11 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.11 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.11 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.11 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.11 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.11 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.11 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.11 | f | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.11 | f | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.11 | g | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.11 | g | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.11 | g | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.11 | h | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.11 | h | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.11 | h | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.5.12 | - | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.12 | - | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.12 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.12 | - | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.5.13 | a | - | - |
+| 2.7.5.13 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.13 | b | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.13 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.13 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.13 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.13 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.13 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.13 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.13 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.13 | f | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.13 | f | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.14 | a | - | - |
+| 2.7.5.14 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.14 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.15 | a | - | - |
+| 2.7.5.15 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.15 | b | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.15 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.15 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.15 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.15 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.15 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.15 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.15 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.15 | f | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.15 | f | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.15 | g | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.15 | g | 应答响应时间 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.7.5.15 | g | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.15 | g | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.15 | h | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.15 | h | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.5.15 | h | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.6.1 | - | - | - |
+| 2.7.6.1 | a | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.1 | a | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.1 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.1 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.1 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.1 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.1 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.1 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.1 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.1 | f | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.1 | f | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.1 | g | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.1 | g | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.1 | h | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.1 | h | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.1 | i | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.1 | i | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.2 | a | - | - |
+| 2.7.6.2 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.2 | b | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.2 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.2 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.2 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.2 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.2 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.2 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.2 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.2 | f | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.2 | f | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.2 | f | Comm-B 广播启动时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.6.2 | g | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.2 | g | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.2 | g | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.2 | h | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.2 | h | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.2 | h | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.6.3 | a | - | - |
+| 2.7.6.3 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.3 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.3 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.3 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.3 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.3 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.3 | f | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.3 | f | Comm-B 广播启动时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.6.3 | g | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.3 | g | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.3 | g | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.3 | h | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.3 | h | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.3 | h | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.6.4 | a | - | - |
+| 2.7.6.4 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.4 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.4 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.4 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.4 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.4 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.4 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.4 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.4 | f | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.4 | f | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.4 | f | Comm-B 广播启动时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.6.4 | g | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.4 | g | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.4 | g | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.4 | h | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.4 | h | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.4 | h | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.6.5 | - | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.5 | - | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.5 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.5 | - | Comm-B 广播启动时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.6.5 | - | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.6.6 | a | - | - |
+| 2.7.6.6 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.6 | b | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.6 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.6 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.6 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.6 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.6 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.6 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.6 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.6 | f | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.6 | f | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.6 | f | Comm-B 广播启动时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.6.6 | g | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.6 | g | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.6 | g | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.6 | h | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.6 | h | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.6 | h | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.6.7 | - | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.7 | - | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.7 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.7 | - | Comm-B 广播启动时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.6.7 | - | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.6.8 | a | - | - |
+| 2.7.6.8 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.8 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.8 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.8 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.8 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.8 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.8 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.8 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.8 | f | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.8 | f | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.8 | f | Comm-B 广播启动时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.6.8 | g | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.8 | g | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.8 | g | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.8 | h | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.8 | h | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.8 | h | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.6.9 | - | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.9 | - | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.9 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.9 | - | Comm-B 广播启动时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.6.9 | - | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.6.10 | a | - | - |
+| 2.7.6.10 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.10 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.10 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.10 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.10 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.10 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.10 | f | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.10 | f | Comm-B 广播启动时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.6.10 | g | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.10 | g | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.10 | g | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.10 | h | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.10 | h | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.10 | h | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.6.11 | - | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.11 | - | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.11 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.11 | - | Comm-B 广播启动时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.6.11 | - | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.6.12 | a | - | - |
+| 2.7.6.12 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.12 | b | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.12 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.12 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.12 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.12 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.12 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.12 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.12 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.12 | f | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.12 | f | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.12 | f | Comm-B 广播启动时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.6.12 | g | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.12 | g | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.12 | g | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.12 | h | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.12 | h | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.12 | h | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.6.13 | a | - | - |
+| 2.7.6.13 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.13 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.14 | a | - | - |
+| 2.7.6.14 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.14 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.14 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.14 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.14 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.14 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.14 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.14 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.14 | f | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.14 | f | Comm-B 广播启动时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.6.14 | g | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.14 | g | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.14 | g | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.14 | h | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.14 | h | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.6.14 | h | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.7.1 | - | - | - |
+| 2.7.7.1 | a | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.1 | a | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.1 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.1 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.1 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.1 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.1 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.1 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.1 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.1 | f | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.1 | f | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.1 | g | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.1 | g | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.1 | h | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.1 | h | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.1 | i | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.1 | i | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.2 | a | - | - |
+| 2.7.7.2 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.2 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.2 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.2 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.2 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.2 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.2 | f | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.2 | f | Comm-B 广播启动时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.7.2 | g | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.2 | g | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.2 | g | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.2 | h | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.2 | h | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.2 | h | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.7.3 | a | - | - |
+| 2.7.7.3 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.3 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.3 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.3 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.3 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.3 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.3 | f | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.3 | f | Comm-B 广播启动时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.7.3 | g | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.3 | g | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.3 | g | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.3 | h | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.3 | h | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.3 | h | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.7.4 | a | - | - |
+| 2.7.7.4 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.4 | b | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.4 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.4 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.4 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.4 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.4 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.4 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.4 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.4 | f | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.4 | f | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.4 | f | Comm-B 广播启动时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.7.4 | g | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.4 | g | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.4 | g | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.4 | h | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.4 | h | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.4 | h | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.7.5 | - | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.5 | - | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.5 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.5 | - | Comm-B 广播启动时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.7.5 | - | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.7.6 | a | - | - |
+| 2.7.7.6 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.6 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.6 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.6 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.6 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.6 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.6 | f | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.6 | f | Comm-B 广播启动时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.7.6 | g | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.6 | g | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.6 | g | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.6 | h | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.6 | h | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.6 | h | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.7.7 | - | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.7 | - | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.7 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.7 | - | Comm-B 广播启动时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.7.7 | - | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.7.8 | a | - | - |
+| 2.7.7.8 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.8 | b | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.8 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.8 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.8 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.8 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.8 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.8 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.8 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.8 | f | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.8 | f | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.8 | f | Comm-B 广播启动时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.7.8 | g | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.8 | g | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.8 | g | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.8 | h | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.8 | h | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.8 | h | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.7.9 | - | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.9 | - | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.9 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.9 | - | Comm-B 广播启动时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.7.9 | - | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.7.10 | a | - | - |
+| 2.7.7.10 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.10 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.10 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.10 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.10 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.10 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.10 | f | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.10 | f | Comm-B 广播启动时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.7.10 | g | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.10 | g | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.10 | g | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.10 | h | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.10 | h | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.10 | h | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.7.11 | - | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.11 | - | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.11 | - | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.11 | - | Comm-B 广播启动时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.7.11 | - | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.7.12 | a | - | - |
+| 2.7.7.12 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.12 | b | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.12 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.12 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.12 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.12 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.12 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.12 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.12 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.12 | f | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.12 | f | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.12 | f | Comm-B 广播启动时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.7.12 | g | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.12 | g | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.12 | g | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.12 | h | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.12 | h | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.12 | h | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.7.13 | a | - | - |
+| 2.7.7.13 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.13 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.14 | a | - | - |
+| 2.7.7.14 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.14 | b | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.14 | b | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.14 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.14 | c | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.14 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.14 | d | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.14 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.14 | e | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.14 | f | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.14 | f | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.14 | f | Comm-B 广播启动时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
+| 2.7.7.14 | g | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.14 | g | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.14 | g | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.14 | h | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.14 | h | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.7.7.14 | h | B 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
