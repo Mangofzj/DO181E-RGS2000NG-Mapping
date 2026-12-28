@@ -1,6 +1,13 @@
 # DO181E-RGS-2000NG 输出映射表
 
-记录参数列的 `-` 表示无需记录。`RGS 无对应项` 后的括号标明取值仪器。
+## 填写规则
+
+- 表格前三列（测试项编号、测试分项、记录参数）与记录参数表保持一致；同一测试分项包含多个记录参数时，每个记录参数单独占一行。
+- `RGS-2000NG 对应项` 列填写对应的读取界面及字段，格式为 `界面` → `字段`；同一界面下的多个字段用 `、` 分隔；无界面层级的参数直接填写参数名。
+- 同一记录参数对应多个读取位置时，按读取顺序用 `；` 分隔。
+- 功能映射表中标注为 `跳过` 的测试分项，对应行标注为 `跳过`，不开展测试。
+- `RGS 无对应项` 表示该记录参数不由 RGS 读取，括号内注明取值来源：`UUT 侧` 表示从被测设备接口读取；`示波器`、`频谱分析仪` 表示由相应外接仪器测量。
+- `-` 表示该列不适用。
 
 | 测试项编号 | 测试分项 | 记录参数 | RGS-2000NG 对应项 |
 |---|---|---|---|
@@ -215,8 +222,8 @@
 | 2.4.2.12.1 | Step 4 | 应答响应时间 | `Transponder Receiver Screen` → `Rcvd Time` |
 | 2.4.2.12.1 | Step 4 | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.4.2.12.1 | Step 4 | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
-| 2.4.2.12.1 | Step 5 | 错误状态指示 | UUT 侧 |
-| 2.4.2.12.1 | Step 5 | 诊断错误消息 | UUT 侧 |
+| 2.4.2.12.1 | Step 5 | 错误状态指示 | RGS 无对应项（UUT 侧） |
+| 2.4.2.12.1 | Step 5 | 诊断错误消息 | RGS 无对应项（UUT 侧） |
 | 2.4.2.12.1 | Step 5 | 应答有无 | `Reply Information` → `% Reply (ATCRBS)`、`% Reply (Mode S)` |
 | 2.4.2.12.1 | Step 5 | 应答机使用的航空器地址 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.4.2.12.2 | Step 1 | 高度位位置 | `Transponder Measurements Screen` → `Pulse Position` |
@@ -232,27 +239,27 @@
 | 2.4.2.12.2 | Step 6 | 应答响应时间 | `Transponder Receiver Screen` → `Rcvd Time` |
 | 2.4.2.12.2 | Step 6 | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.4.2.12.2 | Step 6 | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
-| 2.4.2.12.3 | Step 1 | 上行接口数据 | UUT 侧 |
-| 2.4.2.12.3 | Step 1 | 广播询问标识 | UUT 侧 |
-| 2.4.2.12.3 | Step 2 | 上行接口数据 | UUT 侧 |
-| 2.4.2.12.3 | Step 2 | 上行数据出现相对应答开始的时间 | `Transponder Receiver Screen` → `Rcvd Time`；UUT 侧 |
-| 2.4.2.12.3 | Step 3 | 上行接口数据 | UUT 侧 |
-| 2.4.2.12.3 | Step 4 | 询问接受有无 | UUT 侧 |
-| 2.4.2.12.3 | Step 4 | 上行接口数据 | UUT 侧 |
+| 2.4.2.12.3 | Step 1 | 上行接口数据 | RGS 无对应项（UUT 侧） |
+| 2.4.2.12.3 | Step 1 | 广播询问标识 | RGS 无对应项（UUT 侧） |
+| 2.4.2.12.3 | Step 2 | 上行接口数据 | RGS 无对应项（UUT 侧） |
+| 2.4.2.12.3 | Step 2 | 上行数据出现相对应答开始的时间 | `Transponder Receiver Screen` → `Rcvd Time`；RGS 无对应项（UUT 侧） |
+| 2.4.2.12.3 | Step 3 | 上行接口数据 | RGS 无对应项（UUT 侧） |
+| 2.4.2.12.3 | Step 4 | 询问接受有无 | RGS 无对应项（UUT 侧） |
+| 2.4.2.12.3 | Step 4 | 上行接口数据 | RGS 无对应项（UUT 侧） |
 | 2.4.2.12.3 | Step 5 | 下行应答数据 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.4.2.12.3 | Step 5 | 协议字段值 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.4.2.12.3 | Step 6 | 下行应答数据 | `Transponder Receiver Screen` → `Rcvd Data` |
-| 2.4.2.12.3 | Step 6 | 下行数据插入相对应答发送的时间 | `Transponder Receiver Screen` → `Rcvd Time`；`UUT 侧` |
+| 2.4.2.12.3 | Step 6 | 下行数据插入相对应答发送的时间 | `Transponder Receiver Screen` → `Rcvd Time`；RGS 无对应项（UUT 侧） |
 | 2.4.2.12.3 | Step 7 | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.4.2.12.3 | Step 8 | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
-| 2.4.2.12.4 | Step 1 | 上行 ELM 接口数据 | UUT 侧 |
-| 2.4.2.12.4 | Step 1 | 上行 ELM 数据出现延迟 | `Transponder Receiver Screen` → `Rcvd Time`；UUT 侧 |
-| 2.4.2.12.4 | Step 1 | 接口询问机识别码 | UUT 侧 |
-| 2.4.2.12.4 | Step 2 | 上行 ELM 接口数据 | UUT 侧 |
-| 2.4.2.12.4 | Step 2 | 上行 ELM 数据出现延迟 | `Transponder Receiver Screen` → `Rcvd Time`；UUT 侧 |
-| 2.4.2.12.4 | Step 2 | 接口询问机识别码 | UUT 侧 |
-| 2.4.2.12.4 | Step 3 | 下行 ELM 段内容 | `Transponder Receiver Screen` → `Rcvd Data` |
-| 2.4.2.12.4 | Step 3 | 下行 ELM 段发送间隔 | `Transponder Receiver Screen` → `Rcvd Time` |
+| 2.4.2.12.4 | Step 1 | 上行 ELM 接口数据 | 跳过 |
+| 2.4.2.12.4 | Step 1 | 上行 ELM 数据出现延迟 | 跳过 |
+| 2.4.2.12.4 | Step 1 | 接口询问机识别码 | 跳过 |
+| 2.4.2.12.4 | Step 2 | 上行 ELM 接口数据 | 跳过 |
+| 2.4.2.12.4 | Step 2 | 上行 ELM 数据出现延迟 | 跳过 |
+| 2.4.2.12.4 | Step 2 | 接口询问机识别码 | 跳过 |
+| 2.4.2.12.4 | Step 3 | 下行 ELM 段内容 | 跳过 |
+| 2.4.2.12.4 | Step 3 | 下行 ELM 段发送间隔 | 跳过 |
 | 2.4.2.12.6 | Step 1 | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.4.2.12.6 | Step 2 | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.4.2.12.6 | Step 3 | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
@@ -260,8 +267,8 @@
 | 2.4.2.12.6 | Step 3 | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.4.2.12.6 | Step 4 | MB 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.4.2.12.6 | Step 4 | 被取消消息有无 | `Transponder Receiver Screen` → `Rcvd Data` |
-| 2.4.2.12.7 | Step 1 | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
-| 2.4.2.12.7 | Step 2 | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
+| 2.4.2.12.7 | Step 1 | DR 字段 | 跳过 |
+| 2.4.2.12.7 | Step 2 | DR 字段 | 跳过 |
 | 2.4.2.13 | a | - | - |
 | 2.4.2.13 | b | 捕获自发广播平均发送间隔 | `Transponder Receiver Screen` → `Rcvd Time` |
 | 2.4.2.13 | b | 捕获自发广播发送天线 | `Transponder Receiver Screen` → `Antenna` |
@@ -419,16 +426,16 @@
 | 2.5.4.7 | - | TI 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
 | 2.5.4.7 | - | 临时告警状态 | `Transponder Receiver Screen` → `Rcvd Data`、`Name` |
 | 2.5.4.7 | - | 临时告警持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
-| 2.5.4.7 | - | 地面寄存器状态 | UUT 侧 |
+| 2.5.4.7 | - | 地面寄存器状态 | RGS 无对应项（UUT 侧） |
 | 2.5.4.7 | - | ME 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.5.4.7 | - | 永久告警状态 | `Transponder Receiver Screen` → `Rcvd Data`、`Name` |
 | 2.5.4.8 | - | PI 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.5.4.8 | - | PI 解码的 II 码 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.5.4.8 | - | PI 解码的 SI 码 | `Transponder Receiver Screen` → `Rcvd Data` |
-| 2.5.4.9 | - | 询问接受有无 | UUT 侧 |
+| 2.5.4.9 | - | 询问接受有无 | RGS 无对应项（UUT 侧） |
 | 2.5.4.9 | - | AA 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.5.4.9 | - | 应答 AP 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
-| 2.5.4.9 | - | 诊断错误消息 | UUT 侧 |
+| 2.5.4.9 | - | 诊断错误消息 | RGS 无对应项（UUT 侧） |
 | 2.5.4.10 | Step 1 | 框架脉冲有无 | `Transponder Measurements Screen` → `Pulse` |
 | 2.5.4.10 | Step 1 | 信息脉冲有无 | `Transponder Measurements Screen` → `Pulse` |
 | 2.5.4.10 | Step 1 | AC 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
@@ -447,11 +454,11 @@
 | 2.5.4.13 | a | 应答计数 | `Transponder Receiver Screen` → `Type`、`Rcvd Time` |
 | 2.5.4.13 | b | 应答计数 | `Transponder Receiver Screen` → `Type`、`Rcvd Time` |
 | 2.5.4.15 | - | 应答内容 | `Transponder Receiver Screen` → `Rcvd Data` |
-| 2.5.4.15 | - | 上行接口数据 | UUT 侧 |
-| 2.5.4.15 | - | 上行接口输出顺序 | UUT 侧 |
-| 2.5.4.15 | - | 上行数据出现相对应答开始的时间 | `Transponder Receiver Screen` → `Rcvd Time`；UUT 侧 |
-| 2.5.4.15 | - | 接口输出询问数量 | UUT 侧 |
-| 2.5.4.16 | - | 上行接口数据输出有无 | UUT 侧 |
+| 2.5.4.15 | - | 上行接口数据 | RGS 无对应项（UUT 侧） |
+| 2.5.4.15 | - | 上行接口输出顺序 | RGS 无对应项（UUT 侧） |
+| 2.5.4.15 | - | 上行数据出现相对应答开始的时间 | `Transponder Receiver Screen` → `Rcvd Time`；RGS 无对应项（UUT 侧） |
+| 2.5.4.15 | - | 接口输出询问数量 | RGS 无对应项（UUT 侧） |
+| 2.5.4.16 | - | 上行接口数据输出有无 | RGS 无对应项（UUT 侧） |
 | 2.5.4.17 | - | 应答插入位 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.5.4.17 | - | MV 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.5.4.18 | - | Comm-B 协议状态 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
@@ -508,10 +515,10 @@
 | 2.5.4.24 | - | TAS 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.5.4.24 | - | C 定时器持续时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
 | 2.5.4.24 | - | C 定时器关闭状态 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
-| 2.5.4.24 | - | 各 II 上报分段数据 | UUT 侧 |
-| 2.5.4.25 | - | 上行 ELM 接口数据 | UUT 侧 |
-| 2.5.4.25 | - | 上行 ELM 接口输出分段数量 | UUT 侧 |
-| 2.5.4.25 | - | 上行 ELM 接口数据出现时间 | UUT 侧 |
+| 2.5.4.24 | - | 各 II 上报分段数据 | RGS 无对应项（UUT 侧） |
+| 2.5.4.25 | - | 上行 ELM 接口数据 | RGS 无对应项（UUT 侧） |
+| 2.5.4.25 | - | 上行 ELM 接口输出分段数量 | RGS 无对应项（UUT 侧） |
+| 2.5.4.25 | - | 上行 ELM 接口数据出现时间 | RGS 无对应项（UUT 侧） |
 | 2.5.4.26 | - | Comm-D 取消状态 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
 | 2.5.4.26 | - | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.5.4.26 | - | UM 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
@@ -524,13 +531,13 @@
 | 2.5.4.27 | - | Comm-D 预留状态 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
 | 2.5.4.28 | - | ND 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.5.4.28 | - | MD 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
-| 2.5.4.28 | - | 接口提供新 MD 数据速率 | UUT 侧 |
+| 2.5.4.28 | - | 接口提供新 MD 数据速率 | RGS 无对应项（UUT 侧） |
 | 2.5.4.30 | a | RI 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.5.4.30 | a | SL 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
-| 2.5.4.30 | b | 接口 IIS 子字段 | UUT 侧 |
-| 2.5.4.30 | b | 接口 SLC 子字段 | UUT 侧 |
-| 2.5.4.30 | c | 接口 IIS 子字段 | UUT 侧 |
-| 2.5.4.30 | c | 接口 SLC 子字段 | UUT 侧 |
+| 2.5.4.30 | b | 接口 IIS 子字段 | RGS 无对应项（UUT 侧） |
+| 2.5.4.30 | b | 接口 SLC 子字段 | RGS 无对应项（UUT 侧） |
+| 2.5.4.30 | c | 接口 IIS 子字段 | RGS 无对应项（UUT 侧） |
+| 2.5.4.30 | c | 接口 SLC 子字段 | RGS 无对应项（UUT 侧） |
 | 2.5.4.30 | d | RI 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.5.4.30 | d | SL 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.5.4.31.2 | a | DR 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
@@ -562,48 +569,48 @@
 | 2.5.4.33 | c | 数据链能力报告保持时间 | `Transponder Receiver Screen` → `Rcvd Data`、`Rcvd Time` |
 | 2.5.4.34.2 | a | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.5.4.34.2 | a | MV 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
-| 2.5.4.34.2 | a | 接口协调信息 | UUT 侧 |
+| 2.5.4.34.2 | a | 接口协调信息 | RGS 无对应项（UUT 侧） |
 | 2.5.4.34.2 | b | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.5.4.34.2 | b | MV 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
-| 2.5.4.34.2 | b | 接口协调信息 | UUT 侧 |
+| 2.5.4.34.2 | b | 接口协调信息 | RGS 无对应项（UUT 侧） |
 | 2.5.4.34.2 | c | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.5.4.34.2 | c | MV 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
-| 2.5.4.34.2 | c | 接口协调信息 | UUT 侧 |
+| 2.5.4.34.2 | c | 接口协调信息 | RGS 无对应项（UUT 侧） |
 | 2.5.4.34.2 | d | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.5.4.34.2 | d | MV 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
-| 2.5.4.34.2 | d | 接口协调信息 | UUT 侧 |
+| 2.5.4.34.2 | d | 接口协调信息 | RGS 无对应项（UUT 侧） |
 | 2.5.4.34.2 | e | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.5.4.34.2 | e | MV 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
-| 2.5.4.34.2 | e | 接口协调信息 | UUT 侧 |
+| 2.5.4.34.2 | e | 接口协调信息 | RGS 无对应项（UUT 侧） |
 | 2.5.4.35 | a | 应答格式 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.5.4.35 | a | 协调应答消息 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
-| 2.5.4.35 | a | 接口 MU 数据 | UUT 侧 |
-| 2.5.4.35 | b | 接口 MU 数据 | UUT 侧 |
-| 2.5.4.35 | c | 接口消息输出有无 | UUT 侧 |
-| 2.5.4.35 | d | 接口消息输出有无 | UUT 侧 |
+| 2.5.4.35 | a | 接口 MU 数据 | RGS 无对应项（UUT 侧） |
+| 2.5.4.35 | b | 接口 MU 数据 | RGS 无对应项（UUT 侧） |
+| 2.5.4.35 | c | 接口消息输出有无 | RGS 无对应项（UUT 侧） |
+| 2.5.4.35 | d | 接口消息输出有无 | RGS 无对应项（UUT 侧） |
 | 2.5.4.36 | a | 协调应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
 | 2.5.4.36 | a | 协调应答消息 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
-| 2.5.4.36 | a | 接口协调信息 | UUT 侧 |
+| 2.5.4.36 | a | 接口协调信息 | RGS 无对应项（UUT 侧） |
 | 2.5.4.36 | b | 协调应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
-| 2.5.4.36 | b | 接口消息输出有无 | UUT 侧 |
+| 2.5.4.36 | b | 接口消息输出有无 | RGS 无对应项（UUT 侧） |
 | 2.5.4.36 | b | 应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
 | 2.5.4.36 | c | 协调应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
-| 2.5.4.36 | c | 接口消息输出有无 | UUT 侧 |
+| 2.5.4.36 | c | 接口消息输出有无 | RGS 无对应项（UUT 侧） |
 | 2.5.4.36 | c | 应答有无 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
-| 2.5.4.37 | a | 询问接受有无 | UUT 侧 |
+| 2.5.4.37 | a | 询问接受有无 | RGS 无对应项（UUT 侧） |
 | 2.5.4.37 | a | 应答有效性 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
-| 2.5.4.37 | a | 接口输出信息 | UUT 侧 |
-| 2.5.4.37 | a | 接口输出顺序 | UUT 侧 |
+| 2.5.4.37 | a | 接口输出信息 | RGS 无对应项（UUT 侧） |
+| 2.5.4.37 | a | 接口输出顺序 | RGS 无对应项（UUT 侧） |
 | 2.5.4.37 | b | 应答率限制触发状态 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
 | 2.5.4.37 | b | 接受询问数量 | `Transponder Receiver Screen` → `Type`、`Rcvd Time` |
 | 2.5.4.37 | b | 应答计数 | `Transponder Receiver Screen` → `Type`、`Rcvd Time` |
 | 2.5.4.37 | b | 应答有效性 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
-| 2.5.4.37 | b | 接口输出信息 | UUT 侧 |
-| 2.5.4.37 | b | 接口输出顺序 | UUT 侧 |
+| 2.5.4.37 | b | 接口输出信息 | RGS 无对应项（UUT 侧） |
+| 2.5.4.37 | b | 接口输出顺序 | RGS 无对应项（UUT 侧） |
 | 2.5.4.37 | c | 应答有效性 | `Transponder Receiver Screen` → `Type`、`Rcvd Data` |
-| 2.5.4.37 | c | 接口输出信息 | UUT 侧 |
-| 2.5.4.37 | c | 接口输出顺序 | UUT 侧 |
-| 2.5.4.38 | a | TCAS 决断消息接口传输时间 | `Transponder Receiver Screen` → `Rcvd Time`；UUT 侧 |
+| 2.5.4.37 | c | 接口输出信息 | RGS 无对应项（UUT 侧） |
+| 2.5.4.37 | c | 接口输出顺序 | RGS 无对应项（UUT 侧） |
+| 2.5.4.38 | a | TCAS 决断消息接口传输时间 | `Transponder Receiver Screen` → `Rcvd Time`；RGS 无对应项（UUT 侧） |
 | 2.5.4.39 | a | CC 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.5.4.39 | b | MV 字段 | `Transponder Receiver Screen` → `Rcvd Data` |
 | 2.6.3.2 | - | - | - |
