@@ -84,7 +84,7 @@
 | 2.4.2.6 | Step 5 | - | - | Pulse + Mode A[（RGS 能力受限）](#2426-step-5) | - | - | - | 关 | 关 | 加功率放大器 |
 | 2.4.2.6 | Step 6 | - | - | Mode A + Mode S(UF11)、Mode S(UF11) + Mode A[（RGS 能力受限）](#2426-step-6) | - | - | - | 关 | 关 | 暂缓 |
 | 2.4.2.6 | Step 7A | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | - |
-| 2.4.2.6 | Step 7A | ② | - | Mode S(UF4) + Mode A、Mode S(UF11) + Mode A | - | - | - | 关 | 关 | UUT 切换上、下天线通路 |
+| 2.4.2.6 | Step 7A | ② | - | Mode S(UF4) + Mode A、Mode S(UF20) + Mode A | - | - | - | 关 | 关 | UUT 切换上、下天线通路 |
 | 2.4.2.6 | Step 7B | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | - |
 | 2.4.2.6 | Step 7B | ② | - | Mode S(UF4) + Mode C | - | - | - | 关 | 关 | UUT 切换上、下天线通路 |
 | 2.4.2.6 | Step 7C | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | - |
