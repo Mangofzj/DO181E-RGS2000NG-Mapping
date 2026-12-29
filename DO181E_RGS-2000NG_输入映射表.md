@@ -15,14 +15,14 @@
 
 | 能力项 | 约定值 | 可选值与适用范围 |
 |---|---|---|
-| 应答机等级 | 待确认 | `Class 1` / `Class 2`（§2.4.2.2.4 Steps 2/3） |
-| Mode S 应答等级 | 待确认 | `Level 1` / `Level 2` / `Level 3` / `Level 4`（§2.4.2.2.2 Steps 3/4；§2.4.2.2.4 Steps 1/2/3） |
-| 增强数据链协议 | 待确认 | `支持` / `不支持`（§2.4.2.2.4 Steps 1/2/3；§2.4.2.12.3 Step 7） |
-| Extended Squitter 能力 | 待确认 | `支持` / `不支持`（§2.4.2.2.2 Step 3） |
-| Uplink Interface 存储设计 | 待确认 | `Storage` / `No-Storage`（§2.4.2.12.3 Steps 2/3/4） |
-| Downlink Interface 存储设计 | 待确认 | `Storage` / `No-Storage`（§2.4.2.12.3 Steps 6/7/8） |
-| SPR 参考设计 | 待确认 | `From P2` / `From P6`（§2.4.2.5 Steps 8/9） |
-| 支持的 Mode S 上行格式 | 待确认 | 按实际支持的 UF 列出，如 `UF0、UF4、UF5、UF11、UF16、UF20、UF21`（§2.4.2.12.3 Steps 1/2/5） |
+| 应答机等级 | Class 2 | `Class 1` / `Class 2`（§2.4.2.2.4 Steps 2/3） |
+| Mode S 应答等级 | Level 2 | `Level 1` / `Level 2` / `Level 3` / `Level 4`（§2.4.2.2.2 Steps 3/4；§2.4.2.2.4 Steps 1/2/3） |
+| 增强数据链协议 | 支持 | `支持` / `不支持`（§2.4.2.2.4 Steps 1/2/3；§2.4.2.12.3 Step 7） |
+| Extended Squitter 能力 | 支持 | `支持` / `不支持`（§2.4.2.2.2 Step 3） |
+| Uplink Interface 存储设计 | Storage | `Storage` / `No-Storage`（§2.4.2.12.3 Steps 2/3/4） |
+| Downlink Interface 存储设计 | Storage | `Storage` / `No-Storage`（§2.4.2.12.3 Steps 6/7/8） |
+| SPR 参考设计 | From P6 | `From P2` / `From P6`（§2.4.2.5 Steps 8/9） |
+| 支持的 Mode S 上行格式 | UF0、UF4、UF5、UF11、UF16、UF20、UF21 | 按实际支持的 UF 列出，如 `UF0、UF4、UF5、UF11、UF16、UF20、UF21`（§2.4.2.12.3 Steps 1/2/5） |
 
 - 确认具体能力基线后按此裁剪对应测试分支；标注为 `待确认` 的能力项不单独触发待核实阻塞，暂按原 MOPS 条件分支处理。
 
