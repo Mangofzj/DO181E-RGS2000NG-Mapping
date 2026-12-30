@@ -74,7 +74,7 @@
 | 2.4.2.5 | Step 6 | ① | Mode A/Mode S All-Call、Mode C/Mode S All-Call[（RGS 能力受限）](#2425-step-6) | - | - | - | - | 关 | 关 | 暂缓 |
 | 2.4.2.5 | Step 6 | ② | - | Mode A + Pulse、Mode C + Pulse | - | - | - | 关 | 关 | RGS 双询问模式使用 Pulse 模拟 P4 脉冲 |
 | 2.4.2.5 | Step 7 | - | Mode A、Mode C、Mode A/Mode S All-Call、Mode C/Mode S All-Call | - | - | - | - | 关 | 关 | - |
-| 2.4.2.5 | Step 8 | - | Mode S(UF11) | - | - | - | - | 关 | 关 | - |
+| 2.4.2.5 | Step 8 | - | Mode S(UF11) | - | - | - | - | 关 | 关 | 跳过 |
 | 2.4.2.5 | Step 9 | - | Mode S(UF11) | - | - | - | - | 关 | 关 | - |
 | 2.4.2.5 | Step 10 | - | Mode C | - | - | - | - | 开 | 关 | - |
 | 2.4.2.6 | Step 1 | - | - | Pulse + Mode A[（RGS 能力受限）](#2426-step-1) | - | - | - | 关 | 关 | 加功率放大器 |
@@ -83,21 +83,21 @@
 | 2.4.2.6 | Step 4 | - | - | P1 to P2 + Mode S(UF11)、Mode A Only All-Call + Mode S(UF11)、Mode C Only All-Call + Mode S(UF11)、Mode A/Mode S All-Call + Mode S(UF11)、Mode C/Mode S All-Call + Mode S(UF11) | - | - | - | 关 | 关 | - |
 | 2.4.2.6 | Step 5 | - | - | Pulse + Mode A[（RGS 能力受限）](#2426-step-5) | - | - | - | 关 | 关 | 加功率放大器 |
 | 2.4.2.6 | Step 6 | - | - | Mode A + Mode S(UF11)、Mode S(UF11) + Mode A[（RGS 能力受限）](#2426-step-6) | - | - | - | 关 | 关 | 暂缓 |
-| 2.4.2.6 | Step 7A | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | - |
+| 2.4.2.6 | Step 7A | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | 暂缓 |
 | 2.4.2.6 | Step 7A | ② | - | Mode S(UF4) + Mode A、Mode S(UF20) + Mode A | - | - | - | 关 | 关 | UUT 切换上、下天线通路 |
-| 2.4.2.6 | Step 7B | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | - |
+| 2.4.2.6 | Step 7B | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | 暂缓 |
 | 2.4.2.6 | Step 7B | ② | - | Mode S(UF4) + Mode C | - | - | - | 关 | 关 | UUT 切换上、下天线通路 |
-| 2.4.2.6 | Step 7C | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | - |
+| 2.4.2.6 | Step 7C | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | 暂缓 |
 | 2.4.2.6 | Step 7C | ② | - | Mode S(UF4) + Mode S(UF11) | - | - | - | 关 | 关 | UUT 切换上、下天线通路 |
-| 2.4.2.6 | Step 7D | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | - |
+| 2.4.2.6 | Step 7D | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | 暂缓 |
 | 2.4.2.6 | Step 7D | ② | - | Mode S(UF4) + Mode A/Mode S All-Call | - | - | - | 关 | 关 | UUT 切换上、下天线通路 |
-| 2.4.2.6 | Step 7E | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | - |
+| 2.4.2.6 | Step 7E | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | 暂缓 |
 | 2.4.2.6 | Step 7E | ② | - | Mode S(UF4) + Mode C/Mode S All-Call | - | - | - | 关 | 关 | UUT 切换上、下天线通路 |
-| 2.4.2.6 | Step 7F | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | - |
+| 2.4.2.6 | Step 7F | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | 暂缓 |
 | 2.4.2.6 | Step 7F | ② | - | Mode S(UF4) + Mode A Only All-Call | - | - | - | 关 | 关 | UUT 切换上、下天线通路 |
-| 2.4.2.6 | Step 7G | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | - |
+| 2.4.2.6 | Step 7G | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | 暂缓 |
 | 2.4.2.6 | Step 7G | ② | - | Mode S(UF4) + Mode C Only All-Call | - | - | - | 关 | 关 | UUT 切换上、下天线通路 |
-| 2.4.2.6 | Step 7H | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | - |
+| 2.4.2.6 | Step 7H | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | 暂缓 |
 | 2.4.2.6 | Step 7H | ② | - | Mode S(UF4) + Mode S(UF4) | - | - | - | 关 | 关 | UUT 切换上、下天线通路 |
 | 2.4.2.6 | Step 7I | - | - | P1 to P2 + Mode S(UF11)、Mode A Only All-Call + Mode S(UF11)、Mode C Only All-Call + Mode S(UF11)、Mode A/Mode S All-Call + Mode S(UF11)、Mode C/Mode S All-Call + Mode S(UF11) | - | - | - | 关 | 关 | - |
 | 2.4.2.7 | Step 1 | - | Mode S(UF11)[（RGS 能力受限）](#2427-step-1) | - | - | - | - | 关 | 关 | 加任意波形发生器 |
@@ -136,7 +136,7 @@
 | 2.4.2.12.3 | Step 3 | ① | Mode S(UF4)、Mode S(UF20)[（RGS 能力受限）](#242123-step-3) | - | - | - | - | 关 | 关 | 无法读取上行接口数据时加采集模块 |
 | 2.4.2.12.3 | Step 3 | ② | - | - | Mode S(UF4) + Mode S(UF20)[（RGS 能力受限）](#242123-step-3) | - | - | 关 | 开 | 无法读取上行接口数据时加采集模块 |
 | 2.4.2.12.3 | Step 4 | - | Mode S(UF20)[（RGS 能力受限）](#242123-step-4) | - | - | - | - | 关 | 关 | 无法读取上行接口数据时加采集模块 |
-| 2.4.2.12.3 | Step 5 | - | - | - | Mode S(UF0) + Mode S(UF4) + Mode S(UF5) + Mode S(UF11) + Mode S(UF16) + Mode S(UF20) + Mode S(UF21) | - | - | 关 | 关 | - |
+| 2.4.2.12.3 | Step 5 | - | - | - | - | Mode S(UF0) + Mode S(UF4) + Mode S(UF5) + Mode S(UF11) + Mode S(UF16) + Mode S(UF20) + Mode S(UF21) | - | 关 | 关 | - |
 | 2.4.2.12.3 | Step 6 | - | Mode S(UF20)[（RGS 能力受限）](#242123-step-6) | - | - | - | - | 关 | 关 | 暂缓 |
 | 2.4.2.12.3 | Step 7 | ① | Mode S(UF20) | - | - | - | - | 关 | 关 | - |
 | 2.4.2.12.3 | Step 7 | ② | - | - | - | Mode S(UF20) | - | 关 | 关 | - |
