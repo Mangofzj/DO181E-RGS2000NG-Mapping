@@ -83,21 +83,21 @@
 | 2.4.2.6 | Step 4 | - | - | P1 to P2 + Mode S(UF11)、Mode A Only All-Call + Mode S(UF11)、Mode C Only All-Call + Mode S(UF11)、Mode A/Mode S All-Call + Mode S(UF11)、Mode C/Mode S All-Call + Mode S(UF11) | - | - | - | 关 | 关 | - |
 | 2.4.2.6 | Step 5 | - | - | Pulse + Mode A[（RGS 能力受限）](#2426-step-5) | - | - | - | 关 | 关 | 加功率放大器 |
 | 2.4.2.6 | Step 6 | - | - | Mode A + Mode S(UF11)、Mode S(UF11) + Mode A[（RGS 能力受限）](#2426-step-6) | - | - | - | 关 | 关 | 暂缓 |
-| 2.4.2.6 | Step 7A | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | 暂缓 |
+| 2.4.2.6 | Step 7A | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | - |
 | 2.4.2.6 | Step 7A | ② | - | Mode S(UF4) + Mode A、Mode S(UF20) + Mode A | - | - | - | 关 | 关 | UUT 切换上、下天线通路 |
-| 2.4.2.6 | Step 7B | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | 暂缓 |
+| 2.4.2.6 | Step 7B | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | - |
 | 2.4.2.6 | Step 7B | ② | - | Mode S(UF4) + Mode C | - | - | - | 关 | 关 | UUT 切换上、下天线通路 |
-| 2.4.2.6 | Step 7C | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | 暂缓 |
+| 2.4.2.6 | Step 7C | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | - |
 | 2.4.2.6 | Step 7C | ② | - | Mode S(UF4) + Mode S(UF11) | - | - | - | 关 | 关 | UUT 切换上、下天线通路 |
-| 2.4.2.6 | Step 7D | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | 暂缓 |
+| 2.4.2.6 | Step 7D | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | - |
 | 2.4.2.6 | Step 7D | ② | - | Mode S(UF4) + Mode A/Mode S All-Call | - | - | - | 关 | 关 | UUT 切换上、下天线通路 |
-| 2.4.2.6 | Step 7E | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | 暂缓 |
+| 2.4.2.6 | Step 7E | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | - |
 | 2.4.2.6 | Step 7E | ② | - | Mode S(UF4) + Mode C/Mode S All-Call | - | - | - | 关 | 关 | UUT 切换上、下天线通路 |
-| 2.4.2.6 | Step 7F | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | 暂缓 |
+| 2.4.2.6 | Step 7F | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | - |
 | 2.4.2.6 | Step 7F | ② | - | Mode S(UF4) + Mode A Only All-Call | - | - | - | 关 | 关 | UUT 切换上、下天线通路 |
-| 2.4.2.6 | Step 7G | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | 暂缓 |
+| 2.4.2.6 | Step 7G | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | - |
 | 2.4.2.6 | Step 7G | ② | - | Mode S(UF4) + Mode C Only All-Call | - | - | - | 关 | 关 | UUT 切换上、下天线通路 |
-| 2.4.2.6 | Step 7H | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | 暂缓 |
+| 2.4.2.6 | Step 7H | ① | Mode S(UF4)、Mode S(UF5)、Mode A、Mode C | - | - | - | - | 关 | 关 | - |
 | 2.4.2.6 | Step 7H | ② | - | Mode S(UF4) + Mode S(UF4) | - | - | - | 关 | 关 | UUT 切换上、下天线通路 |
 | 2.4.2.6 | Step 7I | - | - | P1 to P2 + Mode S(UF11)、Mode A Only All-Call + Mode S(UF11)、Mode C Only All-Call + Mode S(UF11)、Mode A/Mode S All-Call + Mode S(UF11)、Mode C/Mode S All-Call + Mode S(UF11) | - | - | - | 关 | 关 | - |
 | 2.4.2.7 | Step 1 | - | Mode S(UF11)[（RGS 能力受限）](#2427-step-1) | - | - | - | - | 关 | 关 | 加任意波形发生器 |
